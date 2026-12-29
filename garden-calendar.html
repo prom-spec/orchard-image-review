@@ -639,14 +639,12 @@ function VarietyModal({item,catEmoji,cid,onClose,onLocate}){
       <div className="modal-card" role="dialog" aria-modal="true" aria-labelledby="vm-title" onClick={e=>e.stopPropagation()} style={{position:"relative"}}>
         <div className="modal-toolbar"><h2 className="modal-title" id="vm-title">{cleanVarietyName(item.l)}</h2><button ref={closeRef} type="button" className="modal-close" onClick={requestClose} aria-label="חזרה וסגירת פרטי הזן"><span aria-hidden="true">→</span> חזרה</button></div>
         <div className="modal-body">
-          <div className="modal-season" style={{color:"var(--fg-muted)",fontWeight:400}}>{catEmoji} פרטי זן</div>
 
           <section className="vm-block" aria-label="חלון קטיף">
             <div className="vm-label">חלון קטיף עונתי</div>
             {hasRange
               ? <div className="vm-range"><span className="vm-month-chip">{item.seasonText||rangeStr(item.m)}</span></div>
               : <div className="vm-missing">אין חלון קטיף מתועד בלוח לזן זה</div>}
-            <div className="vm-label">חלון לפי מקור — לא בדיקת בשלות. ההחלטה לקטוף נעשית ליד העץ.</div>
           </section>
 
 
@@ -1082,7 +1080,7 @@ function App(){
             <button type="button" className="fg-btn" onClick={()=>shift(1)} aria-label="החודש הבא">‹</button>
           </div>
         </div>:<h1>{{trees:"עצים וזנים",map:"מפה",year:"לוח שנתי"}[view]}</h1>}
-        {view==="month"&&<div className="garden-context">{selMonth===NOW?<span>החודש הנוכחי</span>:<button type="button" className="fg-link" onClick={()=>setSelMonth(NOW)}>חודש נוכחי</button>}</div>}
+        {view==="month"&&selMonth!==NOW&&<div className="garden-context"><button type="button" className="fg-link" onClick={()=>setSelMonth(NOW)} aria-label="חזרה להיום">היום</button></div>}
         <input className="fg-search" type="search" value={search} onChange={e=>setSearch(e.target.value)} placeholder={placeholder} aria-label="חיפוש"/>
       </header>
       {view==="map"&&<div className="fg-seg" role="group" aria-label="בחירת שטח">
@@ -1093,7 +1091,6 @@ function App(){
 
       {(view==="month"||view==="year")&&<KindTabs tab={tab} onChange={setTab}/>}
       {view==="month"&&<>
-        {tab==="harvest"&&<p className="garden-season-note">חלון עונתי · בשלות בודקים בשטח</p>}
         <div id={KIND_PANEL} role="tabpanel" aria-labelledby={"fg-tab-"+tab}>
           {tab==="harvest"?<section className="fg-sec" aria-labelledby="fg-h-harvest">
             <h2 id="fg-h-harvest">🍎 חלונות קטיף <span className="fg-count">{monthHarvest.reduce((s,c)=>s+c.harvestActs.length,0)}</span></h2>
