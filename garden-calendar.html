@@ -1050,13 +1050,11 @@ function App(){
     openItem(item,emoji,cid);
   };
   const harvestRow=(h,cat,i)=>(<li key={i}>
-    <button type="button" {...holdFor(h,cat.e)} className="fg-row hold-target" onClick={e=>{if(view==="trees"){if(!isTouchClick(e))openItem(h,cat.e,cat.id);}else openCalendarName(e,h,cat.e,cat.id);}}>
+    <button type="button" {...holdFor(h,cat.e)} className="fg-row hold-target" onClick={e=>openCalendarName(e,h,cat.e,cat.id)}>
       <span className="fg-dot" style={{background:h.c}}/>
       <span className="fg-txt"><span className="fg-name">{cleanVarietyName(h.l)}</span>
         {(h.seasonText||(h.m&&h.m.length>0))&&<span className="fg-meta">{h.seasonText||rangeStr(h.m)}</span>}</span>
-      {view==="trees"&&<span className="fg-chev" aria-hidden="true">‹</span>}
     </button>
-    {view==="trees"&&<button type="button" className="touch-detail" aria-label={"פרטי "+cleanVarietyName(h.l)} onClick={()=>openItem(h,cat.e,cat.id)}>‹</button>}
   </li>);
 
   const navItems=[{id:"month",l:"החודש"},{id:"trees",l:"עצים"},{id:"map",l:"מפה"},{id:"year",l:"שנתי"}];
