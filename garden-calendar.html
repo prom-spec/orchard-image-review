@@ -144,6 +144,21 @@ body:has(.modal-overlay){overflow:hidden}
  .modal-overlay.is-closing .modal-card{animation-name:vm-slide-out}
 }
 @media (prefers-reduced-motion:reduce){.modal-overlay,.modal-card,.modal-overlay.is-closing,.modal-overlay.is-closing .modal-card{animation:none!important}}
+
+/* Compact orchard header: site label, active screen, then tools. */
+.garden-header{padding:5px 3px 0}
+.garden-identity{display:flex;align-items:center;gap:6px;color:var(--muted);font-weight:600}
+#root .garden-identity span,#root .garden-context,#root .garden-context button{font-size:13px!important}
+.garden-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#root .garden-header h1{font-size:clamp(29px,6vw,39px)!important;line-height:1.15;letter-spacing:-.04em;margin:4px 0;color:var(--ink)}
+.garden-month-actions{display:flex;gap:6px}
+#root .garden-month-actions button{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;font-size:25px!important;line-height:1}
+.garden-context{color:var(--muted);line-height:24px;min-height:24px;margin-bottom:7px}
+.garden-context button{min-height:24px;text-underline-offset:3px}
+.garden-header .fg-search{margin:3px 0 10px}
+#root .garden-season-note{font-size:13px!important;color:var(--muted);margin:1px 3px 10px}
+.garden-footer{border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;padding:14px 3px;margin-top:22px;color:var(--muted)}
+#root .garden-footer span{font-size:13px!important}
 </style>
 </head>
 <body>
@@ -985,40 +1000,32 @@ function App(){
   return(<div className="field-shell" style={{padding:"16px 10px",minHeight:"100vh"}}>
     {modal&&<VarietyModal item={modal.item} catEmoji={modal.emoji} cid={modal.cid} onClose={()=>setModal(null)} onLocate={locate}/>}
     <div style={{maxWidth:820,margin:"0 auto"}}>
-      <header className="fg-head">
-        <h1 className="fg-title">בוסתן להבי בני ציון</h1>
-        <div className="fg-sub">{total} עצים · {totalVar} זנים · <a href="bee-care.html">🐝 תוכנית טיפול דבורים</a></div>
-      </header>
-
       <nav className="fg-nav" aria-label="ניווט ראשי">
         {navItems.map(v=><button key={v.id} type="button" aria-current={view===v.id?"page":undefined} onClick={()=>go(v.id)}><span aria-hidden="true">{{month:"◷",trees:"♧",map:"▦",year:"▤"}[v.id]}</span>{v.l}</button>)}
         <a href="bee-care.html"><span aria-hidden="true">⬡</span>דבורים</a>
       </nav>
 
+      <header className="garden-header">
+        <div className="garden-identity"><span>בוסתן להבי</span><span aria-hidden="true">·</span><span>בני ציון</span></div>
+        {view==="month"?<div className="garden-heading">
+          <h1>{MF[selMonth-1]}</h1>
+          <div className="garden-month-actions">
+            <button type="button" className="fg-btn" onClick={()=>shift(-1)} aria-label="החודש הקודם">›</button>
+            <button type="button" className="fg-btn" onClick={()=>shift(1)} aria-label="החודש הבא">‹</button>
+          </div>
+        </div>:<h1>{{trees:"עצים וזנים",map:"מפה",year:"לוח שנתי"}[view]}</h1>}
+        {view==="month"&&<div className="garden-context">{selMonth===NOW?<span>החודש הנוכחי</span>:<button type="button" className="fg-link" onClick={()=>setSelMonth(NOW)}>חודש נוכחי</button>}</div>}
+        <input className="fg-search" type="search" value={search} onChange={e=>setSearch(e.target.value)} placeholder={placeholder} aria-label="חיפוש"/>
+      </header>
       {view==="map"&&<div className="fg-seg" role="group" aria-label="בחירת שטח">
         {[{id:"mapA",l:"🗺️ שטח א"},{id:"mapB",l:"🗺️ שטח ב"}].map(m=><button key={m.id} type="button" aria-pressed={mapView===m.id} onClick={()=>setMapView(m.id)}>{m.l}</button>)}
       </div>}
 
 
 
-      {view!=="month"&&<><h2 className="field-title">{{trees:"עצים וזנים",map:"מפת הבוסתן",year:"השנה בבוסתן"}[view]}</h2><p className="field-intro">{{trees:"חיפוש לפי עץ או זן, עם מקורות ומיקומים",map:"בחרו שטח או חפשו עץ לפי שמו",year:"השוו את חלונות הקטיף והטיפול לאורך השנה"}[view]}</p></>}
-      <input className="fg-search" type="search" value={search} onChange={e=>setSearch(e.target.value)} placeholder={placeholder} aria-label="חיפוש"/>
-
       {(view==="month"||view==="year")&&<KindTabs tab={tab} onChange={setTab}/>}
-
       {view==="month"&&<>
-        <h2 className="field-title">{selMonth===NOW?"החודש בבוסתן":`${MF[selMonth-1]} בבוסתן`}</h2>
-        <div className="fg-monthbar">
-          <button type="button" className="fg-btn" onClick={()=>shift(-1)} aria-label="החודש הקודם">→ הקודם</button>
-          <div className="fg-mid">
-            <strong>{MF[selMonth-1]}</strong>
-            <div className="fg-meta">{MF[selMonth-1]}{selMonth===NOW?" · החודש הנוכחי":""}
-              {" "}<button type="button" className="fg-link" disabled={selMonth===NOW} onClick={()=>setSelMonth(NOW)}>חודש נוכחי</button></div>
-          </div>
-          <button type="button" className="fg-btn" onClick={()=>shift(1)} aria-label="החודש הבא">הבא ←</button>
-        </div>
-
-        <div className="field-banner"><div><strong>מדריך עונתי לשטח</strong><small>חלונות לבדיקה, לא תחזית בשלות</small></div><bdi aria-hidden="true">{String(selMonth).padStart(2,"0")}</bdi></div>
+        {tab==="harvest"&&<p className="garden-season-note">חלון עונתי · בשלות בודקים בשטח</p>}
         <div id={KIND_PANEL} role="tabpanel" aria-labelledby={"fg-tab-"+tab}>
           {tab==="harvest"?<section className="fg-sec" aria-labelledby="fg-h-harvest">
             <h2 id="fg-h-harvest">🍎 חלונות קטיף <span className="fg-count">{monthHarvest.reduce((s,c)=>s+c.harvestActs.length,0)}</span></h2>
@@ -1080,7 +1087,7 @@ function App(){
             })}
       </div></div></div></div>}
 
-      <p style={{textAlign:"center",fontSize:10,color:"#B5B0A8",marginTop:16,lineHeight:1.8}}>⏱ מותאם לאקלים השרון · 💧 כולם על אותה מערכת השקיה<br/>📅 טיפול מקובץ לפי פעולה · 🍎 קטיף לפי זן (לחץ למידע)</p>
+      <footer className="garden-footer"><span>{total} עצים · {totalVar} זנים</span><span>לוח עונתי המותאם לאקלים השרון</span></footer>
     </div>
   </div>);
 }
