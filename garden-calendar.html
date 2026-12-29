@@ -180,6 +180,9 @@ body:has(.modal-overlay){overflow:hidden}
 #root .modal-toolbar .modal-close span{font-size:20px!important;line-height:1}
 .modal-toolbar .modal-close:hover{background:#163e2b}
 .modal-toolbar+.modal-body{padding-top:15px}
+.modal-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#root .modal-toolbar .modal-title{min-width:0;margin:0;font-size:clamp(20px,5.8vw,28px)!important;overflow-wrap:anywhere}
+.modal-toolbar .modal-close{flex-shrink:0}
 </style>
 </head>
 <body>
@@ -634,9 +637,8 @@ function VarietyModal({item,catEmoji,cid,onClose,onLocate}){
   return(
     <div className={"modal-overlay"+(closing?" is-closing":"")} onClick={requestClose}>
       <div className="modal-card" role="dialog" aria-modal="true" aria-labelledby="vm-title" onClick={e=>e.stopPropagation()} style={{position:"relative"}}>
-        <div className="modal-toolbar"><button ref={closeRef} type="button" className="modal-close" onClick={requestClose} aria-label="חזרה וסגירת פרטי הזן"><span aria-hidden="true">→</span> חזרה</button></div>
+        <div className="modal-toolbar"><h2 className="modal-title" id="vm-title">{cleanVarietyName(item.l)}</h2><button ref={closeRef} type="button" className="modal-close" onClick={requestClose} aria-label="חזרה וסגירת פרטי הזן"><span aria-hidden="true">→</span> חזרה</button></div>
         <div className="modal-body">
-          <h2 className="modal-title" id="vm-title">{cleanVarietyName(item.l)}</h2>
           <div className="modal-season" style={{color:"var(--fg-muted)",fontWeight:400}}>{catEmoji} פרטי זן</div>
 
           <section className="vm-block" aria-label="חלון קטיף">
@@ -647,18 +649,7 @@ function VarietyModal({item,catEmoji,cid,onClose,onLocate}){
             <div className="vm-label">חלון לפי מקור — לא בדיקת בשלות. ההחלטה לקטוף נעשית ליד העץ.</div>
           </section>
 
-          <section className="vm-block" aria-label="מקורות"><strong className="vm-section-title">על מה זה מבוסס?</strong>
-            <ul className="vm-ev">
-              <li><span className="vm-label">מקור לתאריכים: </span>
-                {item.src
-                  ? <a href={item.src} target="_blank" rel="noopener">{item.srcLabel||"↗ מקור לעונת הקטיף"}</a>
-                  : <span className="vm-missing">לא תועד מקור לחלון זה</span>}</li>
-              <li><span className="vm-label">רקע על הזן: </span>
-                {item.org
-                  ? <a href={orgUrl} target="_blank" rel="noopener">↗ דף מורחב באורגניקו</a>
-                  : <span className="vm-missing">אין דף רקע מקושר</span>}</li>
-            </ul>
-          </section>
+
 
           <div className="modal-desc">{item.d}</div>
 
@@ -700,6 +691,18 @@ function VarietyModal({item,catEmoji,cid,onClose,onLocate}){
             <div style={{fontSize:10,color:"#999",marginTop:4}}>בגוגל: לחיצה ימנית על תמונה ← "העתק כתובת תמונה"</div>
           </div>}
           <a href={gUrl} target="_blank" rel="noopener" style={{fontSize:11,color:"#1a73e8",textDecoration:"underline"}}>🔍 תמונות של הזן בגוגל</a>
+          </section>
+          <section className="vm-block" aria-label="מקורות"><strong className="vm-section-title">על מה זה מבוסס?</strong>
+            <ul className="vm-ev">
+              <li><span className="vm-label">מקור לתאריכים: </span>
+                {item.src
+                  ? <a href={item.src} target="_blank" rel="noopener">{item.srcLabel||"↗ מקור לעונת הקטיף"}</a>
+                  : <span className="vm-missing">לא תועד מקור לחלון זה</span>}</li>
+              <li><span className="vm-label">רקע על הזן: </span>
+                {item.org
+                  ? <a href={orgUrl} target="_blank" rel="noopener">↗ דף מורחב באורגניקו</a>
+                  : <span className="vm-missing">אין דף רקע מקושר</span>}</li>
+            </ul>
           </section>
         </div>
       </div>
