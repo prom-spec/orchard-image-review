@@ -34,6 +34,65 @@ button,input{font-family:inherit;direction:rtl}
 .btn-google{background:#4285F4;color:#fff}
 .btn-wiki{background:#666;color:#fff}
 .modal-close{position:absolute;top:10px;left:10px;background:rgba(0,0,0,0.5);color:#fff;border:none;border-radius:50%;width:32px;height:32px;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2}
+/* ─── Field-guide layer (החודש / עצים / פרטי זן) ─── */
+:root{--fg-green:#1F4D2E;--fg-green2:#2D6A3F;--fg-line:#E4DDCD;--fg-ink:#2D2A26;--fg-muted:#6E675C;--fg-soft:#FBF9F4}
+#root h2{font-size:19px!important}
+#root h1.fg-title{color:var(--fg-green);font-weight:700;margin:0}
+.fg-head{text-align:center;margin:0 0 12px}
+.fg-sub{color:var(--fg-muted);margin-top:2px;line-height:1.6}
+.fg-sub a{color:var(--fg-green2);font-weight:600;text-decoration:none;white-space:nowrap}
+.fg-sub a:hover{text-decoration:underline}
+.fg-nav,.fg-seg{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--fg-line);border-radius:10px;overflow:hidden;background:#fff;margin-bottom:10px}
+.fg-seg{grid-template-columns:repeat(2,1fr)}
+.fg-nav button,.fg-seg button{min-height:44px;border:none;background:#fff;color:#4A4439;font-weight:600;cursor:pointer;border-inline-start:1px solid var(--fg-line)}
+.fg-nav button:first-child,.fg-seg button:first-child{border-inline-start:none}
+.fg-nav button[aria-current="page"],.fg-seg button[aria-pressed="true"]{background:var(--fg-green);color:#fff}
+.fg-search{width:100%;min-height:44px;padding:9px 12px;border:1px solid #D8D3CA;border-radius:10px;background:#fff;margin-bottom:12px;color:var(--fg-ink)}
+.fg-banner{background:var(--fg-green);color:#F7F5F0;border-radius:12px;padding:10px 14px;margin-bottom:12px;line-height:1.55}
+.fg-banner strong{color:#fff}
+.fg-banner p{color:#D5E3D5;margin-top:2px}
+.fg-monthbar{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.fg-mid{flex:1;text-align:center;min-width:0}
+#root .fg-mid h2{color:var(--fg-green);margin:0;font-size:22px!important}
+.fg-btn{min-height:44px;padding:6px 12px;border:1px solid #CFC7B5;border-radius:10px;background:#fff;color:var(--fg-green);font-weight:600;cursor:pointer;white-space:nowrap}
+.fg-btn:hover{background:#F2EEE3}
+.fg-link{background:none;border:none;color:var(--fg-green2);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:2px 4px;min-height:32px}
+.fg-link[disabled]{color:var(--fg-muted);text-decoration:none;cursor:default}
+.fg-chips{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;margin-bottom:10px}
+.fg-chip{flex-shrink:0;min-height:36px;padding:4px 12px;border:1px solid #D8D3CA;border-radius:18px;background:#fff;color:#555;cursor:pointer}
+.fg-chip.is-now{border:2px solid var(--fg-green2);color:var(--fg-green2)}
+.fg-chip[aria-pressed="true"]{background:var(--fg-green);border-color:var(--fg-green);color:#fff;font-weight:700}
+.fg-cols{display:grid;gap:14px}
+@media (min-width:760px){.fg-cols{grid-template-columns:1fr 1fr;align-items:start}}
+.fg-sec h2{color:var(--fg-green);margin:0 0 8px;display:flex;align-items:baseline;gap:8px}
+.fg-count{color:var(--fg-muted);font-weight:400}
+.fg-card{background:#fff;border:1px solid var(--fg-line);border-radius:12px;padding:8px 12px;margin-bottom:8px}
+.fg-card h3{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--fg-ink);padding:4px 0}
+.fg-rows{list-style:none}
+.fg-row{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:6px 2px;background:none;border:none;border-top:1px solid #F0EBE0;text-align:right;cursor:pointer;color:var(--fg-ink)}
+.fg-rows>li:first-child .fg-row{border-top:none}
+.fg-row:hover{background:#F7F4EC}
+.fg-dot{width:6px;min-height:28px;align-self:stretch;border-radius:3px;flex-shrink:0}
+.fg-txt{display:flex;flex-direction:column;flex:1;min-width:0}
+.fg-name{font-weight:600}
+.fg-meta{color:var(--fg-muted)}
+.fg-tag{color:var(--fg-green2);white-space:nowrap}
+.fg-chev{color:#B5AE9F}
+.fg-care-list{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;padding-bottom:4px}
+.fg-empty{text-align:center;color:#8A8377;padding:14px 0}
+.fg-note{color:var(--fg-muted);margin:4px 0 10px;line-height:1.6}
+.vm-block{border:1px solid var(--fg-line);border-radius:10px;padding:10px 12px;margin-bottom:12px;background:var(--fg-soft);line-height:1.6}
+.vm-label{color:var(--fg-muted)}
+.vm-range{color:var(--fg-green);font-weight:700}
+.vm-missing{color:#8A5A00}
+.vm-ev{list-style:none}
+.vm-ev li{padding:2px 0}
+.vm-ev a{color:var(--fg-green2)}
+.vm-locs{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.vm-photo{border-top:1px solid var(--fg-line);padding-top:12px;margin-top:4px}
+#root .modal-title{font-size:21px!important;color:var(--fg-green);padding:0 36px}
+#root button:focus-visible,#root a:focus-visible,#root input:focus-visible,#root [tabindex]:focus-visible{outline:3px solid #1F4D2E!important;outline-offset:2px}
+@media (max-width:420px){.fg-btn{padding:6px 8px}.fg-nav button{padding:0 2px}}
 @media (min-width:960px){#root>div{width:100%;max-width:1600px!important;margin-left:auto!important;margin-right:auto!important}.map-scroll{width:100%;display:flex;justify-content:center;overflow-x:visible!important}.map-a-grid,.map-b-grid{width:100%;margin-inline:auto}.map-a-grid{min-width:896px!important;grid-template-columns:repeat(14,minmax(62px,1fr))!important}.map-a-grid>div{overflow:visible;overflow-wrap:normal;word-break:normal}.map-b-grid{min-width:0!important}}
 </style>
 </head>
@@ -50,6 +109,20 @@ const cleanCareName=x=>x.startsWith("מלכודות")?"מלכודות":x.startsW
 const careExtra=(label,base)=>{const clean=cleanCareName(label);return clean===base?"":clean.replace(base,"").trim();};
 const separateCareNames=name=>name.split(/\s*\/\s*/).map(x=>x.trim()).filter(Boolean);
 const seasonStr=m=>{const s=m.map(x=>MF[x-1]);return s.length<=2?s.join(", "):`${s[0]}–${s[s.length-1]}`;};
+/* טווח קריא: מפצל חלונות לא רציפים (למשל אביב + סתיו) במקום לגשר עליהם */
+const rangeStr=m=>{
+  if(!m||!m.length)return "";
+  const s=new Set(m);if(s.size>=12)return "כל השנה";
+  const nx=x=>x===12?1:x+1,pv=x=>x===1?12:x-1,runs=[];
+  for(let x=1;x<=12;x++){if(s.has(x)&&!s.has(pv(x))){let e=x;while(s.has(nx(e)))e=nx(e);runs.push(e===x?MF[x-1]:`${MF[x-1]}–${MF[e-1]}`);}}
+  return runs.join(" · ");
+};
+/* מיקום החודש בתוך החלון — נגזר מהחודשים בלבד */
+const windowTag=(m,month)=>{
+  if(!m||m.length>=12||!m.includes(month))return "";
+  const a=m.includes(month===1?12:month-1),b=m.includes(month===12?1:month+1);
+  return !a&&!b?"חודש יחיד":!a?"תחילת החלון":!b?"סוף החלון":"";
+};
 const ORG="https://www.organi-co.co.il/growing/";
 const gImg=q=>`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(q)}`;
 
@@ -419,7 +492,15 @@ async function findImages(item,cid){
 }
 
 /* ─── Modal ─── */
-function VarietyModal({item,catEmoji,cid,onClose}){
+function VarietyModal({item,catEmoji,cid,onClose,onLocate}){
+  const closeRef=useRef(null);
+  useEffect(()=>{
+    const onKey=e=>{if(e.key==="Escape")onClose();};
+    document.addEventListener("keydown",onKey);
+    if(closeRef.current)closeRef.current.focus();
+    return()=>document.removeEventListener("keydown",onKey);
+  },[]);
+  const locs=LOCS.get(item)||[];
   const nk=nrm(item.l),key="img:"+nk;
   const orgUrl=ORG+item.org;
   const[lx,setLx]=useState(0);
@@ -442,18 +523,58 @@ function VarietyModal({item,catEmoji,cid,onClose}){
   const saveUrl=()=>{const u=urlIn.trim();if(!/^https?:\/\//.test(u))return;choose({src:u,link:null,credit:"נבחרה ידנית"});setUrlIn("");};
   const clearPick=()=>{LS.del(key);setPick(null);};
   const gUrl="https://www.google.com/search?tbm=isch&q="+encodeURIComponent(item.gq||item.l);
-  const imgStyle={width:"100%",height:240,objectFit:"cover",borderRadius:"14px 14px 0 0",background:"#E8E2D6"};
+  const imgStyle={width:"100%",height:240,objectFit:"cover",borderRadius:10,background:"#E8E2D6",display:"block"};
   const btn={fontSize:11,padding:"5px 10px",border:"1px solid #D8D3CA",borderRadius:12,background:"#fff",cursor:"pointer"};
+  const hasRange=!!(item.seasonText||(item.m&&item.m.length>0));
   return(
     <div className="modal-overlay" onClick={onClose}>
-      <div className="modal-card" onClick={e=>e.stopPropagation()} style={{position:"relative"}}>
-        <button className="modal-close" onClick={onClose}>✕</button>
-        {useLocal
-          ? <img src={localUrl} alt={item.l} onError={()=>{if(!localFile)setLx(x=>x+1)}} style={imgStyle}/>
-          : cur
-            ? <img key={cur.src} src={cur.src} alt={item.l} onError={()=>{if(pick)clearPick();else setIdx(i=>i+1);}} style={imgStyle}/>
-            : <div style={{fontSize:54,textAlign:"center",padding:"28px 0 8px",height:imgs===undefined?240:"auto",boxSizing:"border-box"}}>{imgs===undefined?"⏳":catEmoji}</div>}
-        <div className="modal-body" style={{paddingTop:(useLocal||cur)?12:4}}>
+      <div className="modal-card" role="dialog" aria-modal="true" aria-labelledby="vm-title" onClick={e=>e.stopPropagation()} style={{position:"relative"}}>
+        <button ref={closeRef} className="modal-close" onClick={onClose} aria-label="סגירת פרטי הזן">✕</button>
+        <div className="modal-body">
+          <h2 className="modal-title" id="vm-title">{cleanVarietyName(item.l)}</h2>
+          <div className="modal-season" style={{color:"var(--fg-muted)",fontWeight:400}}>{catEmoji} פרטי זן</div>
+
+          <section className="vm-block" aria-label="חלון קטיף">
+            <div className="vm-label">חלון קטיף עונתי</div>
+            {hasRange
+              ? <div className="vm-range">🗓 {item.seasonText||rangeStr(item.m)}</div>
+              : <div className="vm-missing">אין חלון קטיף מתועד בלוח לזן זה</div>}
+            <div className="vm-label">חלון לפי מקור — לא בדיקת בשלות. ההחלטה לקטוף נעשית ליד העץ.</div>
+          </section>
+
+          <section className="vm-block" aria-label="מקורות">
+            <ul className="vm-ev">
+              <li><span className="vm-label">מקור לתאריכים: </span>
+                {item.src
+                  ? <a href={item.src} target="_blank" rel="noopener">{item.srcLabel||"↗ מקור לעונת הקטיף"}</a>
+                  : <span className="vm-missing">לא תועד מקור לחלון זה</span>}</li>
+              <li><span className="vm-label">רקע על הזן: </span>
+                {item.org
+                  ? <a href={orgUrl} target="_blank" rel="noopener">↗ דף מורחב באורגניקו</a>
+                  : <span className="vm-missing">אין דף רקע מקושר</span>}</li>
+            </ul>
+          </section>
+
+          <div className="modal-desc">{item.d}</div>
+
+          <section className="vm-block" aria-label="מיקום בבוסתן">
+            <div className="vm-label">מיקום במפות</div>
+            {locs.length
+              ? <div className="vm-locs">{locs.map((p,i)=>(
+                  <button key={i} type="button" className="fg-btn" onClick={()=>onLocate&&onLocate(p)}
+                    aria-label={`הצג במפה: ${p.label} משבצת ${p.coord}${p.planned?" (מתוכנן)":""}`}>
+                    📍 {p.label} · <span dir="ltr">{p.coord}</span>{p.planned?" · מתוכנן":""}
+                  </button>))}</div>
+              : <div className="vm-missing">לא נמצאה משבצת שמתאימה לזן זה בהתאמת השמות הקיימת</div>}
+          </section>
+
+          <section className="vm-photo" aria-label="תמונה">
+          {useLocal
+            ? <img src={localUrl} alt={item.l} onError={()=>{if(!localFile)setLx(x=>x+1)}} style={imgStyle}/>
+            : cur
+              ? <img key={cur.src} src={cur.src} alt={item.l} onError={()=>{if(pick)clearPick();else setIdx(i=>i+1);}} style={imgStyle}/>
+              : <div style={{fontSize:54,textAlign:"center",padding:"20px 0 8px",height:imgs===undefined?160:"auto",boxSizing:"border-box"}}>{imgs===undefined?"⏳":catEmoji}</div>}
+          <div style={{height:8}}/>
           {!useLocal&&cur&&<div style={{fontSize:10,color:"#999",direction:"ltr",textAlign:"left",marginBottom:8}}>📷 {pick?"✓ נבחרה · ":""}{cur.link?<a href={cur.link} target="_blank" rel="noopener" style={{color:"#999"}}>{cur.credit}</a>:cur.credit}</div>}
           <div style={{display:"flex",flexWrap:"wrap",gap:6,marginBottom:10}}>
             <button onClick={()=>setGrid(!grid)} style={btn}>🖼 {grid?"סגור":"בחר / הדבק תמונה"}</button>
@@ -473,14 +594,8 @@ function VarietyModal({item,catEmoji,cid,onClose}){
             </div>
             <div style={{fontSize:10,color:"#999",marginTop:4}}>בגוגל: לחיצה ימנית על תמונה ← "העתק כתובת תמונה"</div>
           </div>}
-          <div className="modal-title">{cleanVarietyName(item.l)}</div>
-          {(item.seasonText||(item.m&&item.m.length>0))&&<div className="modal-season">🗓 עונת קטיף: {item.seasonText||seasonStr(item.m)}</div>}
-          <div className="modal-desc">{item.d}</div>
-          <div style={{display:"flex",flexWrap:"wrap",gap:"4px 14px"}}>
-            <a href={gUrl} target="_blank" rel="noopener" style={{fontSize:11,color:"#1a73e8",textDecoration:"underline"}}>🔍 תמונות של הזן בגוגל</a>
-            {item.org&&<a href={orgUrl} target="_blank" rel="noopener" style={{fontSize:11,color:"#2D6A3F",textDecoration:"underline"}}>↗ דף מורחב באורגניקו</a>}
-            {item.src&&<a href={item.src} target="_blank" rel="noopener" style={{fontSize:11,color:"#6A5ACD",textDecoration:"underline"}}>{item.srcLabel||"↗ מקור לעונת הקטיף"}</a>}
-          </div>
+          <a href={gUrl} target="_blank" rel="noopener" style={{fontSize:11,color:"#1a73e8",textDecoration:"underline"}}>🔍 תמונות של הזן בגוגל</a>
+          </section>
         </div>
       </div>
     </div>
@@ -493,6 +608,7 @@ function Bar({label,months,color,hovered,onHover,uid,onClick,clickable}){
   return(
     <div style={{display:"grid",gridTemplateColumns:"130px repeat(12,1fr)",marginBottom:3,opacity:dim?0.15:1,transition:"opacity 0.12s"}}>
       <div onClick={()=>{if(clickable&&onClick)onClick();else onHover(uid===hovered?null:uid)}}
+        {...(clickable?{role:"button",tabIndex:0,onKeyDown:e=>{if((e.key==="Enter"||e.key===" ")&&onClick){e.preventDefault();onClick();}}}:{})}
         onMouseEnter={()=>onHover(uid)} onMouseLeave={()=>onHover(null)}
         style={{fontSize:10,color,fontWeight:600,whiteSpace:"normal",overflowWrap:"anywhere",lineHeight:"14px",minHeight:30,padding:"2px 4px 2px 2px",display:"flex",alignItems:"center",
           cursor:"pointer",textDecoration:clickable?"underline dotted":"none",textUnderlineOffset:3}}>
@@ -625,8 +741,27 @@ const mapTreeCount=cell=>{
 };
 const totalTrees=()=>MAP_A.flat().reduce((sum,cell)=>sum+mapTreeCount(cell),0)+B_WL.length+B_WI.length+B_EIN.length+B_EOUT.length;
 
-function Cell({name,search,span,small,pos,onPick,coord,isPlanned}){
+/* זן → משבצות במפה. נגזר רק מהמשבצות שהלחיצה עליהן כבר פותחת את אותו זן
+   (lookupTree הקיים + אותם חישובי משבצת כמו ברינדור). אין ניחוש: שם שלא מתאים — לא מקושר. */
+const LOCS=new Map();
+(()=>{
+  const add=(name,view,label,coord,isPl)=>{
+    if(!name||name===P)return;
+    const hit=lookupTree(name);if(!hit.cid)return;
+    const a=LOCS.get(hit.item)||[];
+    if(!a.some(x=>x.view===view&&x.coord===coord))a.push({view,label,coord,planned:!!isPl});
+    LOCS.set(hit.item,a);
+  };
+  MAP_A.forEach((row,ri)=>{let used=0;row.forEach(c=>{const o=typeof c==="object"?c:{n:c},col=used+1,span=o.s||1,coord=gridCoord(ri+1,col,span);used+=span;if(!o.noPopup)add(o.n,"mapA","שטח א",coord,plannedA(o.n,coord));});});
+  const placeB=(list,col,row0)=>list.forEach((n,i)=>{const coord=gridCoord(row0+i,col);add(n,"mapB","שטח ב",coord,plannedB(n,coord));});
+  add("ערמון","mapB","שטח ב","C2",planned("ערמון"));
+  placeB(B_WL,1,2);placeB(B_WI,2,2);placeB(B_EIN,4,3);placeB(B_EOUT,5,2);
+})();
+
+function Cell({name,search,span,small,pos,onPick,coord,isPlanned,focus}){
   const clickTimer=useRef(null),coordTimer=useRef(null),[showCoord,setShowCoord]=useState(false);
+  const cellRef=useRef(null);
+  useEffect(()=>{if(focus&&cellRef.current&&cellRef.current.scrollIntoView)cellRef.current.scrollIntoView({block:"center",inline:"center",behavior:"smooth"});},[focus]);
   const path=name===P,cellName=path?"":name;
   const hit=search&&cellName&&cellName.includes(search);
   const dim=search&&!hit;
@@ -635,17 +770,19 @@ function Cell({name,search,span,small,pos,onPick,coord,isPlanned}){
   return <div style={{gridColumn:span?`span ${span}`:undefined,minHeight:34,padding:"3px 2px",fontSize:small?9.5:10.5,lineHeight:1.2,
     display:"flex",alignItems:"center",justifyContent:"center",textAlign:"center",direction:"rtl",
     background:path?PATH_BG:cellName?tileBg(cellName,isPlanned):"#fff",border:hit?"2px solid #C44D2B":"1px solid #fff",borderRadius:4,
-    opacity:dim?0.3:1,fontWeight:hit?700:400,cursor:coord?"pointer":"default",userSelect:"none",WebkitUserSelect:"none",...pos}}
+    opacity:dim?0.3:1,fontWeight:hit||focus?700:400,cursor:coord?"pointer":"default",userSelect:"none",WebkitUserSelect:"none",
+    ...(focus?{outline:"3px solid #1F4D2E",outlineOffset:1,position:"relative",zIndex:2,opacity:1}:{}),...pos}}
+    ref={cellRef} aria-current={focus?"location":undefined}
     onContextMenu={e=>e.preventDefault()} onClick={click} onDoubleClick={doubleClick}>{showCoord?coord:cellName}</div>;
 }
 
-function MapA({search,onPick}){
+function MapA({search,onPick,focusCoord}){
   return <div>
     <p style={{fontSize:10,color:"#9A958D",textAlign:"center",marginBottom:6}}>אפור = שביל · לחץ על עץ לסיכום · דאבל־קליק מציג משבצת</p>
     <div className="map-scroll" style={{overflowX:"auto"}}>
       <div className="map-a-grid" dir="rtl" style={{display:"grid",gridTemplateColumns:"repeat(14,minmax(62px,1fr))",gap:2,minWidth:14*64,background:"#E8E2D6",padding:2,borderRadius:6}}>
         {MAP_A.map((row,ri)=>{
-          let used=0;const cells=row.map((c,ci)=>{const o=typeof c==="object"?c:{n:c},col=used+1,span=o.s||1,coord=gridCoord(ri+1,col,span);used+=span;return <Cell key={ri+"-"+ci} name={o.n} span={o.s} search={search} onPick={o.noPopup?undefined:onPick} coord={coord} isPlanned={plannedA(o.n,coord)} small/>;});
+          let used=0;const cells=row.map((c,ci)=>{const o=typeof c==="object"?c:{n:c},col=used+1,span=o.s||1,coord=gridCoord(ri+1,col,span);used+=span;return <Cell key={ri+"-"+ci} name={o.n} span={o.s} search={search} onPick={o.noPopup?undefined:onPick} coord={coord} isPlanned={plannedA(o.n,coord)} focus={focusCoord===coord} small/>;});
           for(let k=used;k<14;k++)cells.push(<Cell key={ri+"-f"+k} name="" search={search} coord={gridCoord(ri+1,k+1)}/>);
           return cells;
         })}
@@ -662,15 +799,15 @@ function MapTop({txt,col,bg,pick,search,onPick,coord}){
   return <div style={{gridColumn:col,gridRow:1,padding:"6px 4px",fontSize:10.5,lineHeight:1.3,textAlign:"center",background:bg,borderRadius:4,direction:"rtl",display:"flex",alignItems:"center",justifyContent:"center",fontWeight:hit?700:400,border:hit?"2px solid #C44D2B":"1px solid #fff",opacity:search&&!hit?0.3:1,cursor:"pointer",userSelect:"none",WebkitUserSelect:"none"}} onContextMenu={e=>e.preventDefault()} onClick={click} onDoubleClick={doubleClick}>{showCoord?coord:txt}</div>;
 }
 
-function MapB({search,onPick}){
-  const place=(list,col,row0)=>list.map((n,i)=>{const coord=gridCoord(row0+i,col);return <Cell key={col+"-"+i} name={n} search={search} onPick={onPick} coord={coord} isPlanned={plannedB(n,coord)} small pos={{gridColumn:col,gridRow:row0+i,minHeight:28}}/>;});
+function MapB({search,onPick,focusCoord}){
+  const place=(list,col,row0)=>list.map((n,i)=>{const coord=gridCoord(row0+i,col);return <Cell key={col+"-"+i} name={n} search={search} onPick={onPick} coord={coord} isPlanned={plannedB(n,coord)} focus={focusCoord===coord} small pos={{gridColumn:col,gridRow:row0+i,minHeight:28}}/>;});
   return <div>
     <p style={{fontSize:10,color:"#9A958D",textAlign:"center",marginBottom:6}}>כמו במפה המקורית · הגדר למעלה · כל תא = עץ אחד · דאבל־קליק מציג משבצת</p>
     <div className="map-scroll" style={{overflowX:"auto"}}>
       <div className="map-b-grid" dir="ltr" style={{display:"grid",gridTemplateColumns:"1fr 1fr 0.6fr 1fr 1fr",gap:2,minWidth:360,background:"#F7F5F0",padding:2,borderRadius:6}}>
         <MapTop txt="🍇 גפן על הגדר: עין ורד (5 ייחורים) · קרימזון ×2 · איזבלה ×2" col="1 / 3" bg="#EDE7F6" search={search} onPick={onPick} coord="A1–B1"/>
         <MapTop txt="🫐 פטל על הגדר: לנדאו ×2 · פריים ארק ×2 · רפאו ×2 · בויסן ×2" col="4 / 6" bg="#FCE4EC" search={search} onPick={onPick} coord="D1–E1"/>
-        <Cell name="ערמון" search={search} onPick={onPick} coord="C2" isPlanned={planned("ערמון")} small pos={{gridColumn:3,gridRow:2,minHeight:28}}/>
+        <Cell name="ערמון" search={search} onPick={onPick} coord="C2" isPlanned={planned("ערמון")} focus={focusCoord==="C2"} small pos={{gridColumn:3,gridRow:2,minHeight:28}}/>
         <div style={{gridColumn:3,gridRow:"4 / span 30",background:PATH_BG,borderRadius:4}}/>
         {place(B_WL,1,2)}{place(B_WI,2,2)}{place(B_EIN,4,3)}{place(B_EOUT,5,2)}
       </div>
@@ -679,8 +816,10 @@ function MapB({search,onPick}){
 }
 
 function App(){
-  const[view,setView]=useState("gantt");
-  const[tab,setTab]=useState("harvest");
+  const[view,setView]=useState("month");     // month | trees | map | year
+  const[mapView,setMapView]=useState("mapA"); // mapA | mapB
+  const[focus,setFocus]=useState(null);       // {view,coord} from VarietyModal locate
+  const[tab,setTab]=useState("harvest");      // year chart toggle
   const[selMonth,setSelMonth]=useState(NOW);
   const[actFilter,setActFilter]=useState(null);
   const[hovered,setHovered]=useState(null);
@@ -692,54 +831,130 @@ function App(){
     return cats.filter(c=>c.n.includes(search)||c.v.includes(search)||c.care.some(a=>a.l.includes(search))||c.harvest.some(a=>a.l.includes(search)));
   },[search]);
 
-  const monthData=useMemo(()=>filtered.map(c=>{
-    const ca=tab==="care"?c.care.filter(a=>a.m.includes(selMonth)&&(!actFilter||a.t===actFilter)):[];
-    const ha=tab==="harvest"?c.harvest.filter(a=>a.m.includes(selMonth)):[];
-    return(ca.length||ha.length)?{...c,careActs:ca,harvestActs:ha}:null;
-  }).filter(Boolean),[filtered,selMonth,actFilter,tab]);
+  const monthHarvest=useMemo(()=>filtered.map(c=>{
+    const ha=c.harvest.filter(h=>h.m.includes(selMonth));
+    return ha.length?{...c,harvestActs:ha}:null;
+  }).filter(Boolean),[filtered,selMonth]);
+
+  const monthCare=useMemo(()=>Object.entries(careTypes).map(([k,info])=>{
+    if(actFilter&&actFilter!==k)return null;
+    const trees=[];
+    filtered.forEach(cat=>cat.care.forEach(a=>{if(a.t===k&&(cat.id!=="nuts"||a.t==="planting"))careEntries(cat,a).filter(r=>r.a.m.includes(selMonth)).forEach(r=>trees.push(r.name+(careExtra(r.a.l,info.l)?" ("+careExtra(r.a.l,info.l)+")":"")));}));
+    return trees.length?{k,info,trees}:null;
+  }).filter(Boolean),[filtered,selMonth,actFilter]);
+
+  const treeList=useMemo(()=>cats.map(c=>{
+    const catHit=!search||c.n.includes(search)||c.v.includes(search);
+    const hs=catHit?c.harvest:c.harvest.filter(h=>h.l.includes(search)||cleanVarietyName(h.l).includes(search));
+    return hs.length?{...c,list:hs}:null;
+  }).filter(Boolean),[search]);
 
   const total=useMemo(totalTrees,[]);
   const totalVar=useMemo(()=>cats.reduce((s,c)=>s+c.harvest.length,0),[]);
 
-  const isMap=view==="mapA"||view==="mapB";
+  const openItem=(item,emoji,cid)=>setModal({item,emoji,cid});
   const pickTree=n=>{const r=lookupTree(n);setModal({item:r.item,emoji:r.emoji,cid:r.cid});};
+  const locate=p=>{setModal(null);setView("map");setMapView(p.view);setFocus({view:p.view,coord:p.coord});};
+  const go=v=>{setView(v);setActFilter(null);if(v!=="map")setFocus(null);};
+  const shift=d=>setSelMonth(m=>((m-1+d+12)%12)+1);
+  const focusCoord=focus&&focus.view===mapView?focus.coord:null;
+
+  const careChips=scope=>(<div className="fg-chips" role="group" aria-label="סינון לפי סוג טיפול">
+    <button type="button" className="fg-chip" aria-pressed={!actFilter} onClick={()=>setActFilter(null)}>הכל</button>
+    {Object.entries(careTypes).map(([k,v])=>{
+      const has=scope==="year"?filtered.some(c=>c.care.some(a=>a.t===k)):filtered.some(c=>c.care.some(a=>a.t===k&&careEntries(c,a).some(r=>r.a.m.includes(selMonth))));
+      if(!has)return null;
+      return <button key={k} type="button" className="fg-chip" aria-pressed={actFilter===k} onClick={()=>setActFilter(actFilter===k?null:k)}>{v.icon} {v.l}</button>;
+    })}
+  </div>);
+
+  const harvestRow=(h,cat,i)=>(<li key={i}>
+    <button type="button" className="fg-row" onClick={()=>openItem(h,cat.e,cat.id)}>
+      <span className="fg-dot" style={{background:h.c}}/>
+      <span className="fg-txt"><span className="fg-name">{cleanVarietyName(h.l)}</span>
+        {(h.seasonText||(h.m&&h.m.length>0))&&<span className="fg-meta">{h.seasonText||rangeStr(h.m)}</span>}</span>
+      <span className="fg-chev" aria-hidden="true">‹</span>
+    </button>
+  </li>);
+
+  const navItems=[{id:"month",l:"החודש"},{id:"trees",l:"עצים"},{id:"map",l:"מפה"},{id:"year",l:"שנתי"}];
+  const placeholder=view==="trees"?"🔍 חפש עץ או זן...":view==="map"?"🔍 סמן עץ במפה...":"🔍 חפש עץ, זן או פעילות...";
+
   return(<div style={{padding:"16px 10px",minHeight:"100vh"}}>
-    {modal&&<VarietyModal item={modal.item} catEmoji={modal.emoji} cid={modal.cid} onClose={()=>setModal(null)}/>}
-    <div style={{maxWidth:680,margin:"0 auto"}}>
-      <div style={{display:"flex",justifyContent:"center",alignItems:"baseline",gap:8,margin:"0 0 12px"}}>
-        <h1 style={{fontSize:20,fontWeight:700,margin:0}}>בוסתן להבי בני ציון</h1>
-        <span style={{fontSize:10,color:"#9A958D",whiteSpace:"nowrap"}}>{total} עצים · {totalVar} זנים</span>
-      </div>
-      <div style={{textAlign:"center",margin:"-4px 0 12px"}}>
-        <a href="bee-care.html" style={{fontSize:12,fontWeight:600,color:"#2D6A3F",textDecoration:"none"}}>🐝 תוכנית טיפול דבורים</a>
-      </div>
+    {modal&&<VarietyModal item={modal.item} catEmoji={modal.emoji} cid={modal.cid} onClose={()=>setModal(null)} onLocate={locate}/>}
+    <div style={{maxWidth:820,margin:"0 auto"}}>
+      <header className="fg-head">
+        <h1 className="fg-title">בוסתן להבי בני ציון</h1>
+        <div className="fg-sub">{total} עצים · {totalVar} זנים · <a href="bee-care.html">🐝 תוכנית טיפול דבורים</a></div>
+      </header>
 
-      <div style={{display:"flex",marginBottom:10,borderRadius:8,overflow:"hidden",border:"1px solid #D8D3CA"}}>
-        {[{id:"gantt",l:"📊 שנתי"},{id:"monthly",l:"📅 חודשי"},{id:"mapA",l:"🗺️ שטח א"},{id:"mapB",l:"🗺️ שטח ב"}].map(v=>(<button key={v.id} onClick={()=>setView(v.id)} style={{flex:1,padding:"8px 0",fontSize:12,fontWeight:600,border:"none",cursor:"pointer",background:view===v.id?"#2D6A3F":"#fff",color:view===v.id?"#fff":"#555"}}>{v.l}</button>))}
-      </div>
+      <nav className="fg-nav" aria-label="ניווט ראשי">
+        {navItems.map(v=><button key={v.id} type="button" aria-current={view===v.id?"page":undefined} onClick={()=>go(v.id)}>{v.l}</button>)}
+      </nav>
 
-      {!isMap&&<div style={{display:"flex",marginBottom:10,borderRadius:8,overflow:"hidden",border:"1px solid #D8D3CA"}}>
-        <button onClick={()=>{setTab("care");setActFilter(null)}} style={{flex:1,padding:"7px 0",fontSize:12,fontWeight:600,border:"none",cursor:"pointer",background:tab==="care"?"#4A7C59":"#fff",color:tab==="care"?"#fff":"#666"}}>✂️ טיפול</button>
-        <button onClick={()=>{setTab("harvest");setActFilter(null)}} style={{flex:1,padding:"7px 0",fontSize:12,fontWeight:600,border:"none",cursor:"pointer",background:tab==="harvest"?"#C44D2B":"#fff",color:tab==="harvest"?"#fff":"#666"}}>🍎 קטיף</button>
+      {view==="map"&&<div className="fg-seg" role="group" aria-label="בחירת שטח">
+        {[{id:"mapA",l:"🗺️ שטח א"},{id:"mapB",l:"🗺️ שטח ב"}].map(m=><button key={m.id} type="button" aria-pressed={mapView===m.id} onClick={()=>setMapView(m.id)}>{m.l}</button>)}
       </div>}
 
-      <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="🔍 חפש עץ, זן או פעילות..." style={{width:"100%",padding:"9px 12px",fontSize:16,border:"1px solid #D8D3CA",borderRadius:8,marginBottom:10,background:"#fff",outline:"none"}}/>
-
-      {!isMap&&tab==="harvest"&&<p style={{fontSize:10,color:"#C44D2B",textAlign:"center",marginBottom:8}}>👆 לחץ על זן למידע ועונת קטיף</p>}
-
-      {!isMap&&tab==="care"&&<div style={{display:"flex",gap:4,flexWrap:"wrap",marginBottom:10}}>
-        <button onClick={()=>setActFilter(null)} style={{padding:"4px 10px",fontSize:10,border:"1px solid #D8D3CA",borderRadius:12,cursor:"pointer",background:!actFilter?"#2D2A26":"#fff",color:!actFilter?"#fff":"#777",fontWeight:600}}>הכל</button>
-        {Object.entries(careTypes).map(([k,v])=>{
-          const has=view==="gantt"?filtered.some(c=>c.care.some(a=>a.t===k)):filtered.some(c=>c.care.some(a=>a.t===k&&careEntries(c,a).some(r=>r.a.m.includes(selMonth))));
-          if(!has)return null;
-          return(<button key={k} onClick={()=>setActFilter(actFilter===k?null:k)} style={{padding:"4px 9px",fontSize:10,border:`1px solid ${actFilter===k?v.c:"#D8D3CA"}`,borderRadius:12,cursor:"pointer",background:actFilter===k?v.c:"#fff",color:actFilter===k?"#fff":"#777",fontWeight:600}}>{v.icon} {v.l}</button>);
-        })}
+      {view==="year"&&<div className="fg-seg" role="group" aria-label="טיפול או קטיף">
+        <button type="button" aria-pressed={tab==="care"} onClick={()=>{setTab("care");setActFilter(null)}}>✂️ טיפול</button>
+        <button type="button" aria-pressed={tab==="harvest"} onClick={()=>{setTab("harvest");setActFilter(null)}}>🍎 קטיף</button>
       </div>}
 
-      {view==="mapA"&&<MapA search={search} onPick={pickTree}/>}
-      {view==="mapB"&&<MapB search={search} onPick={pickTree}/>}
+      <input className="fg-search" type="search" value={search} onChange={e=>setSearch(e.target.value)} placeholder={placeholder} aria-label="חיפוש"/>
 
-      {view==="gantt"&&<div style={{overflowX:"auto"}}><div style={{minWidth:540}}>
+      {view==="month"&&<>
+        <div className="fg-monthbar">
+          <button type="button" className="fg-btn" onClick={()=>shift(-1)} aria-label="החודש הקודם">→ הקודם</button>
+          <div className="fg-mid">
+            <h2>{selMonth===NOW?"החודש בבוסתן":`${MF[selMonth-1]} בבוסתן`}</h2>
+            <div className="fg-meta">{MF[selMonth-1]}{selMonth===NOW?" · החודש הנוכחי":""}
+              {" "}<button type="button" className="fg-link" disabled={selMonth===NOW} onClick={()=>setSelMonth(NOW)}>חודש נוכחי</button></div>
+          </div>
+          <button type="button" className="fg-btn" onClick={()=>shift(1)} aria-label="החודש הבא">הבא ←</button>
+        </div>
+
+        <div className="fg-cols">
+          <section className="fg-sec" aria-labelledby="fg-h-harvest">
+            <h2 id="fg-h-harvest">🍎 חלונות קטיף <span className="fg-count">{monthHarvest.reduce((s,c)=>s+c.harvestActs.length,0)}</span></h2>
+            {monthHarvest.length
+              ? monthHarvest.map(cat=>(<div key={cat.id} className="fg-card">
+                  <h3><span aria-hidden="true">{cat.e}</span>{cat.n}</h3>
+                  <ul className="fg-rows">{cat.harvestActs.map((h,i)=>harvestRow(h,cat,i))}</ul>
+                </div>))
+              : <p className="fg-empty">אין חלונות קטיף ב{MF[selMonth-1]}</p>}
+          </section>
+
+          <section className="fg-sec" aria-labelledby="fg-h-care">
+            <h2 id="fg-h-care">✂️ חלונות טיפול <span className="fg-count">{monthCare.reduce((s,g)=>s+g.trees.length,0)}</span></h2>
+            {careChips("month")}
+            {monthCare.length
+              ? monthCare.map(g=>(<div key={g.k} className="fg-card" style={{borderTop:`3px solid ${g.info.c}`}}>
+                  <h3><span aria-hidden="true">{g.info.icon}</span>{g.info.l}<span className="fg-count" style={{marginInlineStart:"auto"}}>{g.trees.length}</span></h3>
+                  <ul className="fg-care-list">{g.trees.map((t,i)=><li key={i}>{t}</li>)}</ul>
+                </div>))
+              : <p className="fg-empty">אין טיפולים ב{MF[selMonth-1]}</p>}
+          </section>
+        </div>
+      </>}
+
+      {view==="trees"&&<section className="fg-sec" aria-label="רשימת זנים">
+        <p className="fg-note">{treeList.reduce((s,c)=>s+c.list.length,0)} זנים · לחץ על זן לפרטים, חלון קטיף ומיקום במפה</p>
+        {treeList.length
+          ? treeList.map(cat=>(<div key={cat.id} className="fg-card">
+              <h3><span aria-hidden="true">{cat.e}</span>{cat.n}<span className="fg-count" style={{marginInlineStart:"auto"}}>{cat.list.length}</span></h3>
+              <ul className="fg-rows">{cat.list.map((h,i)=>harvestRow(h,cat,i))}</ul>
+            </div>))
+          : <p className="fg-empty">לא נמצאו זנים התואמים לחיפוש</p>}
+      </section>}
+
+      {view==="map"&&mapView==="mapA"&&<MapA search={search} onPick={pickTree} focusCoord={focusCoord}/>}
+      {view==="map"&&mapView==="mapB"&&<MapB search={search} onPick={pickTree} focusCoord={focusCoord}/>}
+
+      {view==="year"&&tab==="harvest"&&<p className="fg-note" style={{textAlign:"center"}}>👆 לחץ על זן למידע ועונת קטיף</p>}
+      {view==="year"&&tab==="care"&&careChips("year")}
+
+      {view==="year"&&<div style={{overflowX:"auto"}}><div style={{minWidth:540}}>
         <MonthHeader/>
         {tab==="care"
           ? Object.entries(careTypes).map(([k,info])=>{
@@ -760,46 +975,6 @@ function App(){
               </CatSection>;
             })}
       </div></div>}
-
-      {view==="monthly"&&<>
-        <div style={{display:"flex",gap:4,marginBottom:8,overflowX:"auto",paddingBottom:4}}>
-          {MF.map((name,i)=>{const m=i+1;return(<button key={m} onClick={()=>setSelMonth(m)} style={{flexShrink:0,padding:"6px 9px",fontSize:11,fontWeight:m===selMonth?700:400,border:m===NOW?"2px solid #2D6A3F":"1px solid #D8D3CA",borderRadius:16,cursor:"pointer",background:m===selMonth?"#2D6A3F":"#fff",color:m===selMonth?"#fff":m===NOW?"#2D6A3F":"#555"}}>{name}</button>);})}
-        </div>
-        <div style={{display:"flex",flexDirection:"column",gap:8}}>
-          {tab==="care"
-            ? (()=>{
-                // group this month's care actions by action type
-                const groups=Object.entries(careTypes).map(([k,info])=>{
-                  if(actFilter&&actFilter!==k)return null;
-                  const trees=[];
-                  filtered.forEach(cat=>cat.care.forEach(a=>{if(a.t===k&&(cat.id!=="nuts"||a.t==="planting"))careEntries(cat,a).filter(r=>r.a.m.includes(selMonth)).forEach(r=>trees.push(r.name+(careExtra(r.a.l,info.l)?" ("+careExtra(r.a.l,info.l)+")":"")));}));
-                  return trees.length?{k,info,trees}:null;
-                }).filter(Boolean);
-                if(!groups.length)return <p style={{textAlign:"center",color:"#AAA",fontSize:13,marginTop:20}}>אין טיפולים ב{MF[selMonth-1]}</p>;
-                return groups.map(g=>(
-                  <div key={g.k} style={{background:"#fff",borderRadius:10,padding:"10px 12px",boxShadow:"0 1px 3px rgba(0,0,0,0.05)",border:"1px solid #E8E2D6"}}>
-                    <div style={{display:"flex",alignItems:"center",gap:6,marginBottom:8,paddingBottom:6,borderBottom:`2px solid ${g.info.c}`}}>
-                      <span style={{fontSize:16}}>{g.info.icon}</span><span style={{fontSize:14,fontWeight:700,color:g.info.c}}>{g.info.l}</span>
-                      <span style={{fontSize:11,color:"#bbb",marginRight:"auto"}}>{g.trees.length} עצים</span>
-                    </div>
-                    <div style={{display:"flex",flexWrap:"wrap",gap:"4px 10px"}}>
-                      {g.trees.map((t,i)=><span key={i} style={{fontSize:12,fontWeight:400}}>{t}</span>)}
-                    </div>
-                  </div>
-                ));
-              })()
-            : (monthData.length
-                ? monthData.map(cat=>(<div key={cat.id} style={{background:"#fff",borderRadius:10,padding:"10px 12px",boxShadow:"0 1px 3px rgba(0,0,0,0.05)",border:"1px solid #E8E2D6"}}>
-                    <div style={{display:"flex",alignItems:"center",gap:6,marginBottom:6}}>
-                      <span style={{fontSize:15}}>{cat.e}</span><span style={{fontSize:13,fontWeight:700}}>{cat.n}</span>
-                    </div>
-                    {cat.harvestActs.map((h,i)=>(<div key={i} onClick={()=>setModal({item:h,emoji:cat.e,cid:cat.id})} style={{display:"flex",alignItems:"center",gap:6,marginBottom:3,cursor:"pointer"}}>
-                      <div style={{width:4,height:18,borderRadius:2,background:h.c,flexShrink:0}}/><span style={{fontSize:12,fontWeight:400,textDecoration:"underline dotted",textUnderlineOffset:3}}>{cleanVarietyName(h.l)}</span>
-                    </div>))}
-                  </div>))
-                : <p style={{textAlign:"center",color:"#AAA",fontSize:13,marginTop:20}}>אין קטיף ב{MF[selMonth-1]}</p>)}
-        </div>
-      </>}
 
       <p style={{textAlign:"center",fontSize:10,color:"#B5B0A8",marginTop:16,lineHeight:1.8}}>⏱ מותאם לאקלים השרון · 💧 כולם על אותה מערכת השקיה<br/>📅 טיפול מקובץ לפי פעולה · 🍎 קטיף לפי זן (לחץ למידע)</p>
     </div>
