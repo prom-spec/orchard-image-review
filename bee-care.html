@@ -43,7 +43,19 @@
     .treat p { margin:4px 0 0; font-size:14px; }
     .treat strong { color:var(--orange); }
     footer { margin-top:24px; border-top:1px solid var(--line); padding-top:14px; color:#625d55; font-size:13px; }
-  </style>
+
+:root{--green:#20523a;--dark:#203d2b;--cream:#f5f5e9;--ink:#203d2b;--line:#d7e1cd;--soft:#e9f1e4}
+body{background:var(--cream);font-family:"Noto Sans Hebrew","Segoe UI",Arial,sans-serif}
+.hero{background:linear-gradient(115deg,#254931,#39623a)}
+.card{background:#fffdf6;box-shadow:none;border-radius:16px}
+.card .month{display:inline-block;padding:5px 9px;background:#dcebd5;color:var(--dark);border-radius:9px}
+.months button.active{background:#20523a;border-color:#20523a;box-shadow:none}
+.bee-nav{position:sticky;bottom:0;z-index:9;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:5px 8px max(5px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fffdf6;text-align:center}
+.bee-nav a{min-height:54px;padding:7px 2px;border-radius:11px;color:var(--green);text-decoration:none;font-weight:700;font-size:13px;display:grid;place-content:center}
+.bee-nav a[aria-current]{background:#dcebd5}.bee-nav span{font-size:18px}
+:focus-visible{outline:3px solid #7e9f35;outline-offset:2px}
+@media(max-width:759px){.bee-nav{position:fixed;inset:auto 0 0}main{padding-bottom:calc(85px + env(safe-area-inset-bottom))}}
+</style>
 </head>
 <body>
 <main>
@@ -156,6 +168,9 @@
     חלונות העונה מותאמים בזהירות לאקלים ישראלי; בדיקה בפועל והנחיה של דבוראי/מדריך מקומי גוברות על הדף.
   </footer>
 </main>
+<nav class="bee-nav" aria-label="ניווט ראשי">
+<a href="garden-calendar.html#month"><span aria-hidden="true">◷</span>החודש</a><a href="garden-calendar.html#trees"><span aria-hidden="true">♧</span>עצים</a><a href="garden-calendar.html#map"><span aria-hidden="true">▦</span>מפה</a><a href="garden-calendar.html#year"><span aria-hidden="true">▤</span>שנתי</a><a href="bee-care.html" aria-current="page"><span aria-hidden="true">⬡</span>דבורים</a>
+</nav>
 <script>
   const months = ["ינואר","פברואר","מרץ","אפריל","מאי","יוני","יולי","אוגוסט","ספטמבר","אוקטובר","נובמבר","דצמבר"];
   const entries = [...document.querySelectorAll('#monthly-plan details')];

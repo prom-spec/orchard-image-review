@@ -1,0 +1,28 @@
+:root{--bg:#f5f5e9;--card:#fffdf6;--ink:#203d2b;--muted:#4e634f;--line:#d7e1cd;--accent:#20523a}
+body.orch-gallery{box-sizing:border-box;margin:0 auto;background:var(--bg);color:var(--ink);font-family:"Noto Sans Hebrew","Segoe UI",Arial,sans-serif;max-width:1100px;height:100dvh;display:flex;flex-direction:column;padding:10px;gap:5px}
+.orch-gallery header{position:static;padding:4px 2px;gap:6px;background:transparent;border:0}
+.orch-gallery h1{font-size:clamp(17px,4vw,25px);margin:0;color:var(--ink)}
+.orch-gallery a{color:#20523a}
+.orch-gallery button,.orch-gallery header a{border-radius:10px;padding:8px;color:var(--accent);background:var(--card);border:1px solid var(--line);font:inherit}
+.orch-gallery button:disabled{opacity:.55}
+.orch-gallery main,.orch-gallery .gallery-review{flex:1;min-height:0;margin:0;width:100%;max-width:none;padding:0}
+.orch-gallery #app{min-height:0}
+.orch-gallery .notice,.orch-gallery .category{margin:0 0 4px;padding:3px;background:transparent;border:0;font-size:12px}
+.orch-gallery .gallery-controls{display:flex;flex:0 0 auto;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px;padding-bottom:env(safe-area-inset-bottom)}
+.orch-gallery .gallery-controls button{min-height:44px;padding:4px 7px}
+.orch-gallery .gallery-controls output{min-width:54px;text-align:center;font-size:12px}
+.orch-gallery [hidden]{display:none!important}
+.orch-gallery .variety,.orch-gallery .card,.orch-gallery figure{border:1px solid var(--line);background:var(--card);border-radius:12px;margin:0;padding:5px;min-width:0}
+.orch-gallery .choices,.orch-gallery .grid{display:block;margin:0}
+.orch-gallery .thumb,.orch-gallery img{display:block;width:100%;height:clamp(80px,calc(100dvh - 390px),520px);aspect-ratio:auto;object-fit:contain;background:#edf1e9}
+.orch-gallery .copy,.orch-gallery .choice-copy,.orch-gallery figcaption{padding:5px;gap:3px;font-size:12px}
+.orch-gallery .filename,.orch-gallery .file{overflow-wrap:anywhere}
+.orch-gallery .choice{border-color:var(--line);background:var(--card)}
+.orch-gallery .choice:focus-within,:focus-visible{outline:2px solid #52793d;outline-offset:2px}
+.orch-gallery .choice:has(input):not(.no-choice){min-height:44px}
+@media(max-width:540px){.orch-gallery .hint{font-size:12px;flex-basis:100%}.orch-gallery header button,.orch-gallery header a{font-size:12px}.orch-gallery section{margin:0}.orch-gallery .no-choice{min-height:44px}.orch-gallery .variety-head{gap:3px}.orch-gallery .filename{font-size:10px}}
+@media(max-width:540px){
+ .orch-gallery .thumb,.orch-gallery img{height:clamp(68px,calc(100dvh - 465px),390px)}
+ .orch-gallery .gallery-controls{position:relative;z-index:2;background:var(--bg)}
+ .orch-gallery .choice-copy,.orch-gallery .copy{line-height:1.25}
+}

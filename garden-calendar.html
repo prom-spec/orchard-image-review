@@ -33,6 +33,8 @@ button,input{font-family:inherit;direction:rtl}
 .fg-sub a:hover{text-decoration:underline}
 .fg-nav,.fg-seg{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--fg-line);border-radius:10px;overflow:hidden;background:#fff;margin-bottom:10px}
 .fg-seg{grid-template-columns:repeat(2,1fr)}
+.fg-nav{grid-template-columns:repeat(5,1fr)}
+.fg-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-decoration:none;font-weight:600;cursor:pointer;border-inline-start:1px solid var(--fg-line)}
 .fg-nav button,.fg-seg button{min-height:44px;border:none;background:#fff;color:#4A4439;font-weight:600;cursor:pointer;border-inline-start:1px solid var(--fg-line)}
 .fg-nav button:first-child,.fg-seg button:first-child{border-inline-start:none}
 .fg-nav button[aria-current="page"],.fg-seg button[aria-pressed="true"],.fg-seg button[aria-selected="true"]{background:var(--fg-green);color:#fff}
@@ -81,7 +83,7 @@ button,input{font-family:inherit;direction:rtl}
 .vm-photo{border-top:1px solid var(--fg-line);padding-top:12px;margin-top:4px}
 #root .modal-title{font-size:21px!important;color:var(--fg-green);padding:0 36px}
 #root button:focus-visible,#root a:focus-visible,#root input:focus-visible,#root [tabindex]:focus-visible{outline:3px solid #1F4D2E!important;outline-offset:2px}
-@media (max-width:420px){.fg-btn{padding:6px 8px}.fg-nav button{padding:0 2px}}
+@media (max-width:420px){.fg-btn{padding:6px 8px}.fg-nav button,.fg-nav a{padding:0 2px}}
 @media (min-width:960px){#root>div{width:100%;max-width:1600px!important;margin-left:auto!important;margin-right:auto!important}.map-scroll{width:100%;display:flex;justify-content:center;overflow-x:visible!important}.map-a-grid,.map-b-grid{width:100%;margin-inline:auto}.map-a-grid{min-width:896px!important;grid-template-columns:repeat(14,minmax(62px,1fr))!important}.map-a-grid>div{overflow:visible;overflow-wrap:normal;word-break:normal}.map-b-grid{min-width:0!important}}
 /* Approved field-guide visual layer */
 #root:has(.modal-overlay) .fg-nav{visibility:hidden}
@@ -90,9 +92,10 @@ body:has(.modal-overlay){overflow:hidden}
 .fg-head{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:start;margin:0 0 19px}
 .fg-head .fg-sub{font-size:12px!important}
 .fg-nav{background:var(--card);border:1px solid var(--line);border-radius:15px;overflow:hidden}
-.fg-nav button{border:0;min-height:57px;background:var(--card);color:var(--muted);font-size:13px!important}
+.fg-nav button,.fg-nav a{border:0;min-height:57px;background:var(--card);color:var(--muted);font-size:13px!important}
 .fg-nav button[aria-current="page"]{background:var(--chip);color:var(--accent);font-weight:800}
-.fg-nav button span{display:block;font-size:18px!important;line-height:1.2;margin-bottom:2px}
+.fg-nav a:hover{background:var(--chip);color:var(--accent)}
+.fg-nav button span,.fg-nav a span{display:block;font-size:18px!important;line-height:1.2;margin-bottom:2px}
 .fg-search,.fg-card,.fg-btn,.fg-seg{border-color:var(--line);background-color:var(--card)}
 .fg-search{border-radius:22px;padding-inline:15px;margin:0 0 15px}
 .fg-banner,.field-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(115deg,#254931,#39623a);color:#fff;border:0;border-radius:15px;padding:13px 15px;margin:12px 0 17px}
@@ -120,7 +123,7 @@ body:has(.modal-overlay){overflow:hidden}
 @media(max-width:759px){
  .field-shell{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))!important}
  .fg-nav{position:fixed;z-index:20;inset:auto 0 0;margin:0;border:0;border-top:1px solid var(--line);border-radius:0;padding:4px 8px max(4px,env(safe-area-inset-bottom,0px))}
- .fg-nav button{border-radius:12px;min-width:0}
+ .fg-nav button,.fg-nav a{border-radius:12px;min-width:0}
  .modal-body{padding:66px 16px max(24px,env(safe-area-inset-bottom,0px))}
  .modal-close{inset-inline-start:16px;top:max(10px,env(safe-area-inset-top,0px))}
 }
@@ -672,11 +675,11 @@ function VarietyModal({item,catEmoji,cid,onClose,onLocate}){
 function Bar({label,months,color,hovered,onHover,uid,onClick,clickable}){
   const dim=hovered&&hovered!==uid;
   return(
-    <div style={{display:"grid",gridTemplateColumns:"130px repeat(12,1fr)",marginBottom:3,opacity:dim?0.15:1,transition:"opacity 0.12s"}}>
+    <div style={{display:"grid",gridTemplateColumns:"var(--year-grid, 130px repeat(12,1fr))",marginBottom:3,opacity:dim?0.15:1,transition:"opacity 0.12s"}}>
       <div onClick={()=>{if(clickable&&onClick)onClick();else onHover(uid===hovered?null:uid)}}
         {...(clickable?{role:"button",tabIndex:0,onKeyDown:e=>{if((e.key==="Enter"||e.key===" ")&&onClick){e.preventDefault();onClick();}}}:{})}
         onMouseEnter={()=>onHover(uid)} onMouseLeave={()=>onHover(null)}
-        style={{fontSize:10,color,fontWeight:600,whiteSpace:"normal",overflowWrap:"anywhere",lineHeight:"14px",minHeight:30,padding:"2px 4px 2px 2px",display:"flex",alignItems:"center",
+        style={{position:"sticky",right:0,zIndex:2,background:"var(--bg)",fontSize:10,color,fontWeight:600,whiteSpace:"normal",overflowWrap:"anywhere",lineHeight:"14px",minHeight:30,padding:"2px 8px 2px 2px",display:"flex",alignItems:"center",
           cursor:"pointer",textDecoration:clickable?"underline dotted":"none",textUnderlineOffset:3}}>
         {cleanVarietyName(label)}
       </div>
@@ -692,8 +695,8 @@ function Bar({label,months,color,hovered,onHover,uid,onClick,clickable}){
 }
 
 function MonthHeader(){
-  return(<div style={{display:"grid",gridTemplateColumns:"130px repeat(12,1fr)",marginBottom:6,position:"sticky",top:0,background:"#F7F5F0",zIndex:3,paddingBottom:4,borderBottom:"1px solid #E0DBD2"}}>
-    <div/>{M.map((n,i)=>(<div key={i} style={{fontSize:9,fontWeight:700,textAlign:"center",color:i+1===NOW?"#2D6A3F":"#AAA",background:i+1===NOW?"rgba(45,106,63,0.1)":"transparent",borderRadius:4,padding:"2px 0"}}>{n}</div>))}
+  return(<div style={{display:"grid",gridTemplateColumns:"var(--year-grid, 130px repeat(12,1fr))",marginBottom:6,position:"sticky",top:0,background:"#F7F5F0",zIndex:3,paddingBottom:4,borderBottom:"1px solid #E0DBD2"}}>
+    <div data-yr-label="" style={{position:"sticky",right:0,zIndex:2,background:"#F7F5F0",alignSelf:"stretch",marginBottom:-4,paddingBottom:4}}/>{M.map((n,i)=>(<div key={i} data-yr-month={i+1} style={{fontSize:9,fontWeight:700,textAlign:"center",color:i+1===NOW?"#2D6A3F":"#AAA",background:i+1===NOW?"rgba(45,106,63,0.1)":"transparent",borderRadius:4,padding:"2px 0"}}>{n}</div>))}
   </div>);
 }
 
@@ -701,11 +704,13 @@ function CatSection({cat,children,count}){
   const[open,setOpen]=useState(true);
   return(<div style={{marginBottom:4}}>
     <div onClick={()=>setOpen(!open)} style={{display:"flex",alignItems:"center",gap:4,cursor:"pointer",padding:"5px 6px",borderRadius:6,background:"#fff",marginBottom:open?2:0,boxShadow:"0 1px 2px rgba(0,0,0,0.04)"}}>
-      <span style={{fontSize:13}}>{cat.e}</span><span style={{fontSize:11,fontWeight:700,flex:1}}>{cat.n}</span>
-      <span style={{fontSize:10,color:"#bbb"}}>{count}</span>
-      <span style={{fontSize:9,color:"#AAA",transform:open?"rotate(90deg)":"rotate(0)",transition:"transform 0.15s",marginLeft:2}}>◀</span>
+      <span style={{position:"sticky",right:6,zIndex:2,background:"#fff",display:"flex",alignItems:"center",gap:4,minWidth:0}}>
+        <span style={{fontSize:13}}>{cat.e}</span><span style={{fontSize:11,fontWeight:700}}>{cat.n}</span>
+        <span style={{fontSize:10,color:"#bbb"}}>{count}</span>
+        <span style={{fontSize:9,color:"#AAA",transform:open?"rotate(90deg)":"rotate(0)",transition:"transform 0.15s",marginLeft:2}}>◀</span>
+      </span>
     </div>
-    {open&&<div style={{paddingRight:4}}>{children}</div>}
+    {open&&<div>{children}</div>}
   </div>);
 }
 
@@ -904,7 +909,16 @@ function KindTabs({tab,onChange}){
 }
 
 function App(){
-  const[view,setView]=useState("month");     // month | trees | map | year
+  const[view,setView]=useState(()=>["month","trees","map","year"].includes(location.hash.slice(1))?location.hash.slice(1):"month");
+  const yearScroll=useRef(null);
+  useEffect(()=>{
+    if(view!=="year")return;
+    const sc=yearScroll.current, month=sc?.querySelector('[data-yr-month="'+NOW+'"]'), label=sc?.querySelector("[data-yr-label]");
+    if(!month||!label)return;
+    sc.style.setProperty("--year-tail",Math.max(0,sc.clientWidth-label.offsetWidth-month.offsetWidth)+"px");
+    sc.scrollLeft+=month.getBoundingClientRect().right-label.getBoundingClientRect().left;
+  },[view]);
+     // month | trees | map | year
   const[mapView,setMapView]=useState("mapA"); // mapA | mapB
   const[focus,setFocus]=useState(null);       // {view,coord} from VarietyModal locate
   const[tab,setTab]=useState("harvest");      // shared month/year קטיף|טיפול tab; preserved across views
@@ -978,6 +992,7 @@ function App(){
 
       <nav className="fg-nav" aria-label="ניווט ראשי">
         {navItems.map(v=><button key={v.id} type="button" aria-current={view===v.id?"page":undefined} onClick={()=>go(v.id)}><span aria-hidden="true">{{month:"◷",trees:"♧",map:"▦",year:"▤"}[v.id]}</span>{v.l}</button>)}
+        <a href="bee-care.html"><span aria-hidden="true">⬡</span>דבורים</a>
       </nav>
 
       {view==="map"&&<div className="fg-seg" role="group" aria-label="בחירת שטח">
@@ -1043,7 +1058,7 @@ function App(){
       {tab==="harvest"&&<p className="fg-note" style={{textAlign:"center"}}>👆 לחץ על זן למידע ועונת קטיף</p>}
       {tab==="care"&&careChips("year")}
 
-      <div style={{overflowX:"auto"}}><div style={{minWidth:540}}>
+      <div ref={yearScroll} className="year-scroll" role="region" aria-label="לוח חודשי בגלילה אופקית" tabIndex={0} style={{overflowX:"auto"}}><div style={{width:"calc(754px + var(--year-tail, 0px))", "--year-grid":"130px repeat(12,52px) minmax(0,1fr)"}}><div>
         <MonthHeader/>
         {tab==="care"
           ? Object.entries(careTypes).map(([k,info])=>{
@@ -1063,7 +1078,7 @@ function App(){
                 {cat.harvest.map((h,i)=><Bar key={i} label={h.l} months={h.m} color={h.c} uid={`${cat.id}-h-${i}`} hovered={hovered} onHover={setHovered} clickable={true} onClick={()=>setModal({item:h,emoji:cat.e,cid:cat.id})}/>)}
               </CatSection>;
             })}
-      </div></div></div>}
+      </div></div></div></div>}
 
       <p style={{textAlign:"center",fontSize:10,color:"#B5B0A8",marginTop:16,lineHeight:1.8}}>⏱ מותאם לאקלים השרון · 💧 כולם על אותה מערכת השקיה<br/>📅 טיפול מקובץ לפי פעולה · 🍎 קטיף לפי זן (לחץ למידע)</p>
     </div>
