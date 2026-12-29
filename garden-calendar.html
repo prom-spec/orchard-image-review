@@ -183,6 +183,9 @@ body:has(.modal-overlay){overflow:hidden}
 .modal-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
 #root .modal-toolbar .modal-title{min-width:0;margin:0;font-size:clamp(20px,5.8vw,28px)!important;overflow-wrap:anywhere}
 .modal-toolbar .modal-close{flex-shrink:0}
+/* Matching top frame for the orchard app. */
+.orchard-masthead{position:sticky;top:0;z-index:22;display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px 14px;background:#fffdf6;border-bottom:1px solid #d7e1cd;color:#20523a;text-align:center;font-size:16px;font-weight:800;line-height:1.3}
+.field-shell>.orchard-masthead{margin:-16px -10px 12px}
 </style>
 </head>
 <body>
@@ -1061,6 +1064,7 @@ function App(){
   const placeholder=view==="trees"?"🔍 חפש עץ או זן...":view==="map"?"🔍 סמן עץ במפה...":"🔍 חפש עץ, זן או פעילות...";
 
   return(<div className="field-shell" style={{padding:"16px 10px",minHeight:"100vh"}}>
+    <div className="orchard-masthead">בוסתן להבי בני ציון</div>
     {held&&<HeldCultivar key={held.item.l} item={held.item} emoji={held.emoji}/>}
     {modal&&<VarietyModal item={modal.item} catEmoji={modal.emoji} cid={modal.cid} onClose={()=>setModal(null)} onLocate={locate}/>}
     <div style={{maxWidth:820,margin:"0 auto"}}>
@@ -1070,7 +1074,6 @@ function App(){
       </nav>
 
       <header className="garden-header">
-        <div className="garden-identity"><span>בוסתן להבי</span><span aria-hidden="true">·</span><span>בני ציון</span></div>
         {view==="month"?<div className="garden-heading">
           <h1>{MF[selMonth-1]}</h1>
           <div className="garden-month-actions">
