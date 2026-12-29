@@ -159,6 +159,21 @@ body:has(.modal-overlay){overflow:hidden}
 #root .garden-season-note{font-size:13px!important;color:var(--muted);margin:1px 3px 10px}
 .garden-footer{border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;padding:14px 3px;margin-top:22px;color:var(--muted)}
 #root .garden-footer span{font-size:13px!important}
+/* Touch peek does not capture the finger or shift the page. */
+.cultivar-hold-layer{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:12px;pointer-events:none;background:#203d2b58}
+.cultivar-preview{width:min(360px,100%);max-height:calc(100dvh - 24px);overflow:hidden;display:grid;gap:8px;padding:15px;background:#fffdf6;color:#203d2b;border:1px solid #d7e1cd;border-radius:18px;box-shadow:0 14px 40px #182e2566}
+#root .cultivar-preview h2{font-size:23px!important;line-height:1.2}
+#root .cultivar-preview p,#root .hold-location span{font-size:13px!important}
+.cultivar-preview img,.hold-photo-empty{width:100%;height:min(29dvh,165px);object-fit:contain;background:#edf1e8;border-radius:10px}
+.hold-photo-empty{display:grid;place-items:center}
+.hold-location{display:grid;gap:2px}
+.touch-detail{display:none}
+@media (pointer:coarse){
+ .hold-target{-webkit-touch-callout:none;user-select:none}
+ .fg-rows>li{display:flex;align-items:center;gap:4px}.fg-rows>li>.fg-row{flex:1;min-width:0}
+ .touch-detail{display:grid;place-items:center;flex:0 0 44px;min-width:44px;min-height:44px;background:#e8f0e2;color:#20523a;border:1px solid #c9ddbf;border-radius:10px;cursor:pointer}
+ .year-scroll .touch-detail{flex-basis:35px;min-width:35px;margin-inline-start:auto}
+}
 </style>
 </head>
 <body>
@@ -641,6 +656,12 @@ function VarietyModal({item,catEmoji,cid,onClose,onLocate}){
 
           <div className="modal-desc">{item.d}</div>
 
+          <section className="vm-photo" aria-label="תמונה">
+          {useLocal
+            ? <img src={localUrl} alt={item.l} onError={()=>{if(!localFile)setLx(x=>x+1)}} style={imgStyle}/>
+            : cur
+              ? <img key={cur.src} src={cur.src} alt={item.l} onError={()=>{if(pick)clearPick();else setIdx(i=>i+1);}} style={imgStyle}/>
+              : <div style={{fontSize:54,textAlign:"center",padding:"20px 0 8px",height:imgs===undefined?160:"auto",boxSizing:"border-box"}}>{imgs===undefined?"⏳":catEmoji}</div>}
           <section className="vm-block" aria-label="מיקום בבוסתן">
             <div className="vm-label">מיקום במפות</div>
             {locs.length
@@ -652,12 +673,6 @@ function VarietyModal({item,catEmoji,cid,onClose,onLocate}){
               : <div className="vm-missing">לא נמצאה משבצת שמתאימה לזן זה בהתאמת השמות הקיימת</div>}
           </section>
 
-          <section className="vm-photo" aria-label="תמונה">
-          {useLocal
-            ? <img src={localUrl} alt={item.l} onError={()=>{if(!localFile)setLx(x=>x+1)}} style={imgStyle}/>
-            : cur
-              ? <img key={cur.src} src={cur.src} alt={item.l} onError={()=>{if(pick)clearPick();else setIdx(i=>i+1);}} style={imgStyle}/>
-              : <div style={{fontSize:54,textAlign:"center",padding:"20px 0 8px",height:imgs===undefined?160:"auto",boxSizing:"border-box"}}>{imgs===undefined?"⏳":catEmoji}</div>}
           <div style={{height:8}}/>
           {!useLocal&&cur&&<div style={{fontSize:10,color:"#999",direction:"ltr",textAlign:"left",marginBottom:8}}>📷 {pick?"✓ נבחרה · ":""}{cur.link?<a href={cur.link} target="_blank" rel="noopener" style={{color:"#999"}}>{cur.credit}</a>:cur.credit}</div>}
           <div style={{display:"flex",flexWrap:"wrap",gap:6,marginBottom:10}}>
@@ -687,16 +702,16 @@ function VarietyModal({item,catEmoji,cid,onClose,onLocate}){
 }
 
 /* ─── Bar ─── */
-function Bar({label,months,color,hovered,onHover,uid,onClick,clickable}){
+function Bar({label,months,color,hovered,onHover,uid,onClick,clickable,holdProps}){
   const dim=hovered&&hovered!==uid;
   return(
     <div style={{display:"grid",gridTemplateColumns:"var(--year-grid, 130px repeat(12,1fr))",marginBottom:3,opacity:dim?0.15:1,transition:"opacity 0.12s"}}>
-      <div onClick={()=>{if(clickable&&onClick)onClick();else onHover(uid===hovered?null:uid)}}
+      <div {...holdProps} onClick={e=>{if(clickable&&onClick){if(!isTouchClick(e))onClick();}else onHover(uid===hovered?null:uid)}}
         {...(clickable?{role:"button",tabIndex:0,onKeyDown:e=>{if((e.key==="Enter"||e.key===" ")&&onClick){e.preventDefault();onClick();}}}:{})}
         onMouseEnter={()=>onHover(uid)} onMouseLeave={()=>onHover(null)}
         style={{position:"sticky",right:0,zIndex:2,background:"var(--bg)",fontSize:10,color,fontWeight:600,whiteSpace:"normal",overflowWrap:"anywhere",lineHeight:"14px",minHeight:30,padding:"2px 8px 2px 2px",display:"flex",alignItems:"center",
           cursor:"pointer",textDecoration:clickable?"underline dotted":"none",textUnderlineOffset:3}}>
-        {cleanVarietyName(label)}
+        {cleanVarietyName(label)}{clickable&&<button type="button" className="touch-detail" aria-label={"פרטי "+cleanVarietyName(label)} onPointerDown={e=>e.stopPropagation()} onKeyDown={e=>e.stopPropagation()} onClick={e=>{e.stopPropagation();onClick?.();}}>‹</button>}
       </div>
       {Array.from({length:12},(_,i)=>i+1).map(m=>{
         const on=months.includes(m),pv=months.includes(m===1?12:m-1),nx=months.includes(m===12?1:m+1);
@@ -923,6 +938,23 @@ function KindTabs({tab,onChange}){
   </div>);
 }
 
+function isTouchClick(e){
+  return e.detail!==0&&(e.nativeEvent?.pointerType==="touch"||e.nativeEvent?.sourceCapabilities?.firesTouchEvents===true);
+}
+function HeldCultivar({item,emoji}){
+  const nk=nrm(item.l), found=LOCAL[nk]||LOCAL_EXTRA[nk]||LOCAL_FALLBACK[nk], local=LOCAL_FILE[nk];
+  const [ix,setIx]=useState(0),[bad,setBad]=useState(false);
+  const src=!bad?(local?IMGDIR+local:found&&ix<EXTS.length?IMGDIR+found+"."+EXTS[ix]:null):null;
+  const loc=LOCS.get(item)||[];
+  return <div className="cultivar-hold-layer"><aside className="cultivar-preview" data-hold-preview aria-live="polite">
+    <h2>{cleanVarietyName(item.l)}</h2>
+    <p>{item.seasonText||(item.m?.length?rangeStr(item.m):"חלון קטיף לא מתועד")}</p>
+    {src?<img src={src} alt={cleanVarietyName(item.l)} onError={()=>local?setBad(true):setIx(ix+1)}/>:<div className="hold-photo-empty" aria-label="אין תמונה זמינה">{emoji}</div>}
+    <div className="hold-location"><b>מיקום במפות</b>
+      <span>{loc.length?loc.slice(0,3).map(p=><React.Fragment key={p.view+p.coord}>{p.label} · <bdi>{p.coord}</bdi>{"  "}</React.Fragment>):"אין מיקום מאומת"}{loc.length>3?" ועוד "+(loc.length-3):""}</span>
+    </div>
+  </aside></div>;
+}
 function App(){
   const[view,setView]=useState(()=>["month","trees","map","year"].includes(location.hash.slice(1))?location.hash.slice(1):"month");
   const yearScroll=useRef(null);
@@ -942,6 +974,25 @@ function App(){
   const[hovered,setHovered]=useState(null);
   const[search,setSearch]=useState("");
   const[modal,setModal]=useState(null);
+  const[held,setHeld]=useState(null),touchHold=useRef(null);
+  const stopHold=()=>{const h=touchHold.current;if(h)clearTimeout(h.timer);touchHold.current=null;setHeld(null);};
+  useEffect(()=>{
+    const done=e=>{if(e.pointerId===touchHold.current?.id)stopHold();};
+    const move=e=>{const h=touchHold.current;if(h&&e.pointerId===h.id&&Math.hypot(e.clientX-h.x,e.clientY-h.y)>10)stopHold();};
+    window.addEventListener("pointerup",done,true);window.addEventListener("pointercancel",done,true);window.addEventListener("pointermove",move,true);window.addEventListener("blur",stopHold);
+    return()=>{window.removeEventListener("pointerup",done,true);window.removeEventListener("pointercancel",done,true);window.removeEventListener("pointermove",move,true);window.removeEventListener("blur",stopHold);clearTimeout(touchHold.current?.timer);};
+  },[]);
+  useEffect(()=>{stopHold();},[view]);
+  const holdFor=(item,emoji)=>({
+    onPointerDown:e=>{
+      if(e.pointerType!=="touch"||!e.isPrimary)return;
+      stopHold();const h={id:e.pointerId,x:e.clientX,y:e.clientY};
+      h.timer=setTimeout(()=>{if(touchHold.current===h)setHeld({item,emoji});},440);
+      touchHold.current=h;
+    },
+    onContextMenu:e=>{if(touchHold.current||isTouchClick(e))e.preventDefault();},
+    className:"hold-target"
+  });
 
   const filtered=useMemo(()=>{
     if(!search)return cats;
@@ -986,18 +1037,20 @@ function App(){
   </div>);
 
   const harvestRow=(h,cat,i)=>(<li key={i}>
-    <button type="button" className="fg-row" onClick={()=>openItem(h,cat.e,cat.id)}>
+    <button type="button" {...holdFor(h,cat.e)} className="fg-row hold-target" onClick={e=>{if(!isTouchClick(e))openItem(h,cat.e,cat.id);}}>
       <span className="fg-dot" style={{background:h.c}}/>
       <span className="fg-txt"><span className="fg-name">{cleanVarietyName(h.l)}</span>
         {(h.seasonText||(h.m&&h.m.length>0))&&<span className="fg-meta">{h.seasonText||rangeStr(h.m)}</span>}</span>
       <span className="fg-chev" aria-hidden="true">‹</span>
     </button>
+    <button type="button" className="touch-detail" aria-label={"פרטי "+cleanVarietyName(h.l)} onClick={()=>openItem(h,cat.e,cat.id)}>‹</button>
   </li>);
 
   const navItems=[{id:"month",l:"החודש"},{id:"trees",l:"עצים"},{id:"map",l:"מפה"},{id:"year",l:"שנתי"}];
   const placeholder=view==="trees"?"🔍 חפש עץ או זן...":view==="map"?"🔍 סמן עץ במפה...":"🔍 חפש עץ, זן או פעילות...";
 
   return(<div className="field-shell" style={{padding:"16px 10px",minHeight:"100vh"}}>
+    {held&&<HeldCultivar key={held.item.l} item={held.item} emoji={held.emoji}/>}
     {modal&&<VarietyModal item={modal.item} catEmoji={modal.emoji} cid={modal.cid} onClose={()=>setModal(null)} onLocate={locate}/>}
     <div style={{maxWidth:820,margin:"0 auto"}}>
       <nav className="fg-nav" aria-label="ניווט ראשי">
@@ -1082,7 +1135,7 @@ function App(){
           : filtered.map(cat=>{
               if(!cat.harvest.length)return null;
               return <CatSection key={cat.id} cat={cat} count={cat.harvest.length}>
-                {cat.harvest.map((h,i)=><Bar key={i} label={h.l} months={h.m} color={h.c} uid={`${cat.id}-h-${i}`} hovered={hovered} onHover={setHovered} clickable={true} onClick={()=>setModal({item:h,emoji:cat.e,cid:cat.id})}/>)}
+                {cat.harvest.map((h,i)=><Bar key={i} label={h.l} months={h.m} color={h.c} uid={`${cat.id}-h-${i}`} hovered={hovered} onHover={setHovered} clickable={true} holdProps={holdFor(h,cat.e)} onClick={()=>openItem(h,cat.e,cat.id)}/>)}
               </CatSection>;
             })}
       </div></div></div></div>}
