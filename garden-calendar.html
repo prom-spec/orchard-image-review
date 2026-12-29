@@ -35,7 +35,7 @@ button,input{font-family:inherit;direction:rtl}
 .fg-seg{grid-template-columns:repeat(2,1fr)}
 .fg-nav button,.fg-seg button{min-height:44px;border:none;background:#fff;color:#4A4439;font-weight:600;cursor:pointer;border-inline-start:1px solid var(--fg-line)}
 .fg-nav button:first-child,.fg-seg button:first-child{border-inline-start:none}
-.fg-nav button[aria-current="page"],.fg-seg button[aria-pressed="true"]{background:var(--fg-green);color:#fff}
+.fg-nav button[aria-current="page"],.fg-seg button[aria-pressed="true"],.fg-seg button[aria-selected="true"]{background:var(--fg-green);color:#fff}
 .fg-search{width:100%;min-height:44px;padding:9px 12px;border:1px solid #D8D3CA;border-radius:10px;background:#fff;margin-bottom:12px;color:var(--fg-ink)}
 .fg-banner{background:var(--fg-green);color:#F7F5F0;border-radius:12px;padding:10px 14px;margin-bottom:12px;line-height:1.55}
 .fg-banner strong{color:#fff}
@@ -124,6 +124,23 @@ body:has(.modal-overlay){overflow:hidden}
  .modal-body{padding:66px 16px max(24px,env(safe-area-inset-bottom,0px))}
  .modal-close{inset-inline-start:16px;top:max(10px,env(safe-area-inset-top,0px))}
 }
+/* Cultivar dialog motion: fade backdrop; mobile = subtle slide+fade, desktop = subtle scale+fade */
+@keyframes vm-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes vm-fade-out{from{opacity:1}to{opacity:0}}
+@keyframes vm-scale-in{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+@keyframes vm-scale-out{from{opacity:1;transform:none}to{opacity:0;transform:scale(.97)}}
+@keyframes vm-slide-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes vm-slide-out{from{opacity:1;transform:none}to{opacity:0;transform:translateY(16px)}}
+.modal-overlay{animation:vm-fade-in .2s ease-out both}
+.modal-overlay.is-closing{animation:vm-fade-out .16s ease-in both}
+.modal-overlay.is-closing .modal-card{pointer-events:none}
+.modal-card{animation:vm-scale-in .22s cubic-bezier(.2,.8,.2,1) both}
+.modal-overlay.is-closing .modal-card{animation:vm-scale-out .16s ease-in both}
+@media (max-width:759px){
+ .modal-card{animation-name:vm-slide-in}
+ .modal-overlay.is-closing .modal-card{animation-name:vm-slide-out}
+}
+@media (prefers-reduced-motion:reduce){.modal-overlay,.modal-card,.modal-overlay.is-closing,.modal-overlay.is-closing .modal-card{animation:none!important}}
 </style>
 </head>
 <body>
@@ -524,12 +541,31 @@ async function findImages(item,cid){
 /* ─── Modal ─── */
 function VarietyModal({item,catEmoji,cid,onClose,onLocate}){
   const closeRef=useRef(null);
+  const[closing,setClosing]=useState(false);
+  const closingRef=useRef(false),timerRef=useRef(null),restoreRef=useRef(false),onCloseRef=useRef(onClose);
+  onCloseRef.current=onClose;
+  /* סגירה מונפשת: טיימר יחיד, מוגן מפני סגירה כפולה; reduced-motion — מיידי */
+  const requestClose=()=>{
+    if(closingRef.current)return;
+    closingRef.current=true;restoreRef.current=true;
+    const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if(reduce){onCloseRef.current();return;}
+    setClosing(true);
+    timerRef.current=setTimeout(()=>{timerRef.current=null;onCloseRef.current();},170);
+  };
   useEffect(()=>{
-    const onKey=e=>{if(e.key==="Escape")onClose();};
+    const opener=document.activeElement;
+    const onKey=e=>{if(e.key==="Escape"){e.preventDefault();requestClose();}};
     document.addEventListener("keydown",onKey);
-    if(closeRef.current)closeRef.current.focus();
-    return()=>document.removeEventListener("keydown",onKey);
+    if(closeRef.current)closeRef.current.focus({preventScroll:true});
+    return()=>{
+      document.removeEventListener("keydown",onKey);
+      if(timerRef.current){clearTimeout(timerRef.current);timerRef.current=null;}
+      /* החזרת פוקוס לכפתור שפתח — רק בסגירה רגילה (לא במעבר למפה) ורק אם עדיין קיים */
+      if(restoreRef.current&&opener&&opener!==document.body&&opener.isConnected&&opener.focus)opener.focus({preventScroll:true});
+    };
   },[]);
+  const locateFromModal=p=>{if(closingRef.current||!onLocate)return;closingRef.current=true;if(timerRef.current){clearTimeout(timerRef.current);timerRef.current=null;}onLocate(p);};
   const locs=LOCS.get(item)||[];
   const nk=nrm(item.l),key="img:"+nk;
   const orgUrl=ORG+item.org;
@@ -557,9 +593,9 @@ function VarietyModal({item,catEmoji,cid,onClose,onLocate}){
   const btn={fontSize:11,padding:"5px 10px",border:"1px solid #D8D3CA",borderRadius:12,background:"#fff",cursor:"pointer"};
   const hasRange=!!(item.seasonText||(item.m&&item.m.length>0));
   return(
-    <div className="modal-overlay" onClick={onClose}>
+    <div className={"modal-overlay"+(closing?" is-closing":"")} onClick={requestClose}>
       <div className="modal-card" role="dialog" aria-modal="true" aria-labelledby="vm-title" onClick={e=>e.stopPropagation()} style={{position:"relative"}}>
-        <button ref={closeRef} className="modal-close" onClick={onClose} aria-label="חזרה וסגירת פרטי הזן">› חזרה</button>
+        <button ref={closeRef} type="button" className="modal-close" onClick={requestClose} aria-label="חזרה וסגירת פרטי הזן">› חזרה</button>
         <div className="modal-body">
           <h2 className="modal-title" id="vm-title">{cleanVarietyName(item.l)}</h2>
           <div className="modal-season" style={{color:"var(--fg-muted)",fontWeight:400}}>{catEmoji} פרטי זן</div>
@@ -591,7 +627,7 @@ function VarietyModal({item,catEmoji,cid,onClose,onLocate}){
             <div className="vm-label">מיקום במפות</div>
             {locs.length
               ? <div className="vm-locs">{locs.map((p,i)=>(
-                  <button key={i} type="button" className="fg-btn" onClick={()=>onLocate&&onLocate(p)}
+                  <button key={i} type="button" className="fg-btn" onClick={()=>locateFromModal(p)}
                     aria-label={`הצג במפה: ${p.label} משבצת ${p.coord}${p.planned?" (מתוכנן)":""}`}>
                     📍 {p.label} · <span dir="ltr">{p.coord}</span>{p.planned?" · מתוכנן":""}
                   </button>))}</div>
@@ -845,11 +881,33 @@ function MapB({search,onPick,focusCoord}){
   </div>;
 }
 
+/* ─── Shared קטיף/טיפול segmented control (month + year) ─── */
+const KIND_TABS=[{id:"harvest",l:"קטיף",icon:"🍎"},{id:"care",l:"טיפול",icon:"✂️"}];
+const KIND_PANEL="fg-kind-panel";
+function KindTabs({tab,onChange}){
+  const refs=useRef({});
+  const onKey=e=>{
+    const i=KIND_TABS.findIndex(t=>t.id===tab),n=KIND_TABS.length;let j=null;
+    /* RTL: חץ שמאלה = הלשונית הבאה */
+    if(e.key==="ArrowLeft")j=(i+1)%n;else if(e.key==="ArrowRight")j=(i-1+n)%n;
+    else if(e.key==="Home")j=0;else if(e.key==="End")j=n-1;
+    if(j===null)return;
+    e.preventDefault();
+    const next=KIND_TABS[j].id;onChange(next);
+    const el=refs.current[next];if(el)el.focus();
+  };
+  return(<div className="fg-seg" role="tablist" aria-label="קטיף או טיפול" onKeyDown={onKey}>
+    {KIND_TABS.map(t=><button key={t.id} ref={el=>{refs.current[t.id]=el;}} type="button" role="tab" id={"fg-tab-"+t.id}
+      aria-selected={tab===t.id} aria-controls={KIND_PANEL} tabIndex={tab===t.id?0:-1}
+      onClick={()=>onChange(t.id)}><span aria-hidden="true">{t.icon}</span> {t.l}</button>)}
+  </div>);
+}
+
 function App(){
   const[view,setView]=useState("month");     // month | trees | map | year
   const[mapView,setMapView]=useState("mapA"); // mapA | mapB
   const[focus,setFocus]=useState(null);       // {view,coord} from VarietyModal locate
-  const[tab,setTab]=useState("harvest");      // year chart toggle
+  const[tab,setTab]=useState("harvest");      // shared month/year קטיף|טיפול tab; preserved across views
   const[selMonth,setSelMonth]=useState(NOW);
   const[actFilter,setActFilter]=useState(null);
   const[hovered,setHovered]=useState(null);
@@ -885,7 +943,7 @@ function App(){
   const openItem=(item,emoji,cid)=>setModal({item,emoji,cid});
   const pickTree=n=>{const r=lookupTree(n);setModal({item:r.item,emoji:r.emoji,cid:r.cid});};
   const locate=p=>{setModal(null);setView("map");setMapView(p.view);setFocus({view:p.view,coord:p.coord});};
-  const go=v=>{setView(v);setActFilter(null);if(v!=="map")setFocus(null);};
+  const go=v=>{setView(v);if(v!=="map")setFocus(null);}; // tab + care filter persist between views
   const shift=d=>setSelMonth(m=>((m-1+d+12)%12)+1);
   const focusCoord=focus&&focus.view===mapView?focus.coord:null;
 
@@ -926,13 +984,12 @@ function App(){
         {[{id:"mapA",l:"🗺️ שטח א"},{id:"mapB",l:"🗺️ שטח ב"}].map(m=><button key={m.id} type="button" aria-pressed={mapView===m.id} onClick={()=>setMapView(m.id)}>{m.l}</button>)}
       </div>}
 
-      {view==="year"&&<div className="fg-seg" role="group" aria-label="טיפול או קטיף">
-        <button type="button" aria-pressed={tab==="care"} onClick={()=>{setTab("care");setActFilter(null)}}>✂️ טיפול</button>
-        <button type="button" aria-pressed={tab==="harvest"} onClick={()=>{setTab("harvest");setActFilter(null)}}>🍎 קטיף</button>
-      </div>}
+
 
       {view!=="month"&&<><h2 className="field-title">{{trees:"עצים וזנים",map:"מפת הבוסתן",year:"השנה בבוסתן"}[view]}</h2><p className="field-intro">{{trees:"חיפוש לפי עץ או זן, עם מקורות ומיקומים",map:"בחרו שטח או חפשו עץ לפי שמו",year:"השוו את חלונות הקטיף והטיפול לאורך השנה"}[view]}</p></>}
       <input className="fg-search" type="search" value={search} onChange={e=>setSearch(e.target.value)} placeholder={placeholder} aria-label="חיפוש"/>
+
+      {(view==="month"||view==="year")&&<KindTabs tab={tab} onChange={setTab}/>}
 
       {view==="month"&&<>
         <h2 className="field-title">{selMonth===NOW?"החודש בבוסתן":`${MF[selMonth-1]} בבוסתן`}</h2>
@@ -947,8 +1004,8 @@ function App(){
         </div>
 
         <div className="field-banner"><div><strong>מדריך עונתי לשטח</strong><small>חלונות לבדיקה, לא תחזית בשלות</small></div><bdi aria-hidden="true">{String(selMonth).padStart(2,"0")}</bdi></div>
-        <div className="fg-cols">
-          <section className="fg-sec" aria-labelledby="fg-h-harvest">
+        <div id={KIND_PANEL} role="tabpanel" aria-labelledby={"fg-tab-"+tab}>
+          {tab==="harvest"?<section className="fg-sec" aria-labelledby="fg-h-harvest">
             <h2 id="fg-h-harvest">🍎 חלונות קטיף <span className="fg-count">{monthHarvest.reduce((s,c)=>s+c.harvestActs.length,0)}</span></h2>
             {monthHarvest.length
               ? monthHarvest.map(cat=>(<div key={cat.id} className="fg-card">
@@ -956,9 +1013,7 @@ function App(){
                   <ul className="fg-rows">{cat.harvestActs.map((h,i)=>harvestRow(h,cat,i))}</ul>
                 </div>))
               : <p className="fg-empty">אין חלונות קטיף ב{MF[selMonth-1]}</p>}
-          </section>
-
-          <section className="fg-sec" aria-labelledby="fg-h-care">
+          </section>:<section className="fg-sec" aria-labelledby="fg-h-care">
             <h2 id="fg-h-care">✂️ חלונות טיפול <span className="fg-count">{monthCare.reduce((s,g)=>s+g.trees.length,0)}</span></h2>
             {careChips("month")}
             {monthCare.length
@@ -967,7 +1022,7 @@ function App(){
                   <ul className="fg-care-list">{g.trees.map((t,i)=><li key={i}>{t}</li>)}</ul>
                 </div>))
               : <p className="fg-empty">אין טיפולים ב{MF[selMonth-1]}</p>}
-          </section>
+          </section>}
         </div>
       </>}
 
@@ -984,10 +1039,11 @@ function App(){
       {view==="map"&&mapView==="mapA"&&<MapA search={search} onPick={pickTree} focusCoord={focusCoord}/>}
       {view==="map"&&mapView==="mapB"&&<MapB search={search} onPick={pickTree} focusCoord={focusCoord}/>}
 
-      {view==="year"&&tab==="harvest"&&<p className="fg-note" style={{textAlign:"center"}}>👆 לחץ על זן למידע ועונת קטיף</p>}
-      {view==="year"&&tab==="care"&&careChips("year")}
+      {view==="year"&&<div id={KIND_PANEL} role="tabpanel" aria-labelledby={"fg-tab-"+tab}>
+      {tab==="harvest"&&<p className="fg-note" style={{textAlign:"center"}}>👆 לחץ על זן למידע ועונת קטיף</p>}
+      {tab==="care"&&careChips("year")}
 
-      {view==="year"&&<div style={{overflowX:"auto"}}><div style={{minWidth:540}}>
+      <div style={{overflowX:"auto"}}><div style={{minWidth:540}}>
         <MonthHeader/>
         {tab==="care"
           ? Object.entries(careTypes).map(([k,info])=>{
@@ -1007,7 +1063,7 @@ function App(){
                 {cat.harvest.map((h,i)=><Bar key={i} label={h.l} months={h.m} color={h.c} uid={`${cat.id}-h-${i}`} hovered={hovered} onHover={setHovered} clickable={true} onClick={()=>setModal({item:h,emoji:cat.e,cid:cat.id})}/>)}
               </CatSection>;
             })}
-      </div></div>}
+      </div></div></div>}
 
       <p style={{textAlign:"center",fontSize:10,color:"#B5B0A8",marginTop:16,lineHeight:1.8}}>⏱ מותאם לאקלים השרון · 💧 כולם על אותה מערכת השקיה<br/>📅 טיפול מקובץ לפי פעולה · 🍎 קטיף לפי זן (לחץ למידע)</p>
     </div>
