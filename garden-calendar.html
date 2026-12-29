@@ -715,12 +715,12 @@ function Bar({label,months,color,hovered,onHover,uid,onClick,clickable,holdProps
   const dim=hovered&&hovered!==uid;
   return(
     <div style={{display:"grid",gridTemplateColumns:"var(--year-grid, 130px repeat(12,1fr))",marginBottom:3,opacity:dim?0.15:1,transition:"opacity 0.12s"}}>
-      <div {...holdProps} onClick={e=>{if(clickable&&onClick){if(!isTouchClick(e))onClick();}else onHover(uid===hovered?null:uid)}}
+      <div {...holdProps} onClick={e=>{if(clickable&&onClick){onClick(e);}else onHover(uid===hovered?null:uid)}}
         {...(clickable?{role:"button",tabIndex:0,onKeyDown:e=>{if((e.key==="Enter"||e.key===" ")&&onClick){e.preventDefault();onClick();}}}:{})}
         onMouseEnter={()=>onHover(uid)} onMouseLeave={()=>onHover(null)}
         style={{position:"sticky",right:0,zIndex:2,background:"var(--bg)",fontSize:10,color,fontWeight:600,whiteSpace:"normal",overflowWrap:"anywhere",lineHeight:"14px",minHeight:30,padding:"2px 8px 2px 2px",display:"flex",alignItems:"center",
           cursor:"pointer",textDecoration:clickable?"underline dotted":"none",textUnderlineOffset:3}}>
-        {cleanVarietyName(label)}{clickable&&<button type="button" className="touch-detail" aria-label={"פרטי "+cleanVarietyName(label)} onPointerDown={e=>e.stopPropagation()} onKeyDown={e=>e.stopPropagation()} onClick={e=>{e.stopPropagation();onClick?.();}}>‹</button>}
+        {cleanVarietyName(label)}
       </div>
       {Array.from({length:12},(_,i)=>i+1).map(m=>{
         const on=months.includes(m),pv=months.includes(m===1?12:m-1),nx=months.includes(m===12?1:m+1);
@@ -983,11 +983,11 @@ function App(){
   const[hovered,setHovered]=useState(null);
   const[search,setSearch]=useState("");
   const[modal,setModal]=useState(null);
-  const[held,setHeld]=useState(null),touchHold=useRef(null);
+  const[held,setHeld]=useState(null),touchHold=useRef(null),holdClickBlock=useRef(null);
   const stopHold=()=>{const h=touchHold.current;if(h)clearTimeout(h.timer);touchHold.current=null;setHeld(null);};
   useEffect(()=>{
-    const done=e=>{if(e.pointerId===touchHold.current?.id)stopHold();};
-    const move=e=>{const h=touchHold.current;if(h&&e.pointerId===h.id&&Math.hypot(e.clientX-h.x,e.clientY-h.y)>10)stopHold();};
+    const done=e=>{const h=touchHold.current;if(e.pointerId===h?.id){if(h.shown)holdClickBlock.current={node:h.node,at:Date.now()};stopHold();}};
+    const move=e=>{const h=touchHold.current;if(h&&e.pointerId===h.id&&Math.hypot(e.clientX-h.x,e.clientY-h.y)>10){holdClickBlock.current={node:h.node,at:Date.now()};stopHold();}};
     window.addEventListener("pointerup",done,true);window.addEventListener("pointercancel",done,true);window.addEventListener("pointermove",move,true);window.addEventListener("blur",stopHold);
     return()=>{window.removeEventListener("pointerup",done,true);window.removeEventListener("pointercancel",done,true);window.removeEventListener("pointermove",move,true);window.removeEventListener("blur",stopHold);clearTimeout(touchHold.current?.timer);};
   },[]);
@@ -995,8 +995,9 @@ function App(){
   const holdFor=(item,emoji)=>({
     onPointerDown:e=>{
       if(e.pointerType!=="touch"||!e.isPrimary)return;
-      stopHold();const h={id:e.pointerId,x:e.clientX,y:e.clientY};
-      h.timer=setTimeout(()=>{if(touchHold.current===h)setHeld({item,emoji});},440);
+      stopHold();holdClickBlock.current=null;
+      const h={id:e.pointerId,x:e.clientX,y:e.clientY,node:e.currentTarget,shown:false};
+      h.timer=setTimeout(()=>{if(touchHold.current===h){h.shown=true;setHeld({item,emoji});}},440);
       touchHold.current=h;
     },
     onContextMenu:e=>{if(touchHold.current||isTouchClick(e))e.preventDefault();},
@@ -1045,14 +1046,19 @@ function App(){
     })}
   </div>);
 
+  const openCalendarName=(e,item,emoji,cid)=>{
+    const block=holdClickBlock.current;
+    if(e&&isTouchClick(e)&&block?.node===e.currentTarget&&Date.now()-block.at<900){holdClickBlock.current=null;return;}
+    openItem(item,emoji,cid);
+  };
   const harvestRow=(h,cat,i)=>(<li key={i}>
-    <button type="button" {...holdFor(h,cat.e)} className="fg-row hold-target" onClick={e=>{if(!isTouchClick(e))openItem(h,cat.e,cat.id);}}>
+    <button type="button" {...holdFor(h,cat.e)} className="fg-row hold-target" onClick={e=>{if(view==="trees"){if(!isTouchClick(e))openItem(h,cat.e,cat.id);}else openCalendarName(e,h,cat.e,cat.id);}}>
       <span className="fg-dot" style={{background:h.c}}/>
       <span className="fg-txt"><span className="fg-name">{cleanVarietyName(h.l)}</span>
         {(h.seasonText||(h.m&&h.m.length>0))&&<span className="fg-meta">{h.seasonText||rangeStr(h.m)}</span>}</span>
-      <span className="fg-chev" aria-hidden="true">‹</span>
+      {view==="trees"&&<span className="fg-chev" aria-hidden="true">‹</span>}
     </button>
-    <button type="button" className="touch-detail" aria-label={"פרטי "+cleanVarietyName(h.l)} onClick={()=>openItem(h,cat.e,cat.id)}>‹</button>
+    {view==="trees"&&<button type="button" className="touch-detail" aria-label={"פרטי "+cleanVarietyName(h.l)} onClick={()=>openItem(h,cat.e,cat.id)}>‹</button>}
   </li>);
 
   const navItems=[{id:"month",l:"החודש"},{id:"trees",l:"עצים"},{id:"map",l:"מפה"},{id:"year",l:"שנתי"}];
@@ -1144,7 +1150,7 @@ function App(){
           : filtered.map(cat=>{
               if(!cat.harvest.length)return null;
               return <CatSection key={cat.id} cat={cat} count={cat.harvest.length}>
-                {cat.harvest.map((h,i)=><Bar key={i} label={h.l} months={h.m} color={h.c} uid={`${cat.id}-h-${i}`} hovered={hovered} onHover={setHovered} clickable={true} holdProps={holdFor(h,cat.e)} onClick={()=>openItem(h,cat.e,cat.id)}/>)}
+                {cat.harvest.map((h,i)=><Bar key={i} label={h.l} months={h.m} color={h.c} uid={`${cat.id}-h-${i}`} hovered={hovered} onHover={setHovered} clickable={true} holdProps={holdFor(h,cat.e)} onClick={e=>openCalendarName(e,h,cat.e,cat.id)}/>)}
               </CatSection>;
             })}
       </div></div></div></div>}
